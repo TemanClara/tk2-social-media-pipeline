@@ -1,0 +1,19 @@
+fase,pembanding,varian,kolom_asal,n,persen_sepakat,kappa,ik95_bawah,ik95_atas,ac1_gwet
+pilot,Azzahra vs Clara,sikap_kritik_digabung,sikap,23,0.870,0.805,0.571,1.000,0.804
+pilot,Azzahra vs Clara,sikap_fan_vs_bukan,sikap,23,0.913,0.808,0.495,1.000,0.841
+pilot,Azzahra vs Clara,lapis2_ada_elemen,lapis 2,7,1.000,,,,1.000
+pilot,Azzahra vs Kania,sikap_kritik_digabung,sikap,23,0.913,0.869,0.671,1.000,0.870
+pilot,Azzahra vs Kania,sikap_fan_vs_bukan,sikap,23,0.913,0.819,0.531,1.000,0.834
+pilot,Azzahra vs Kania,lapis2_ada_elemen,lapis 2,8,1.000,,,,1.000
+pilot,Azzahra vs Nafia,sikap_kritik_digabung,sikap,23,0.957,0.934,0.793,1.000,0.935
+pilot,Azzahra vs Nafia,sikap_fan_vs_bukan,sikap,23,0.957,0.907,0.685,1.000,0.919
+pilot,Azzahra vs Nafia,lapis2_ada_elemen,lapis 2,8,1.000,,,,1.000
+pilot,Clara vs Kania,sikap_kritik_digabung,sikap,22,0.864,0.797,0.577,1.000,0.796
+pilot,Clara vs Kania,sikap_fan_vs_bukan,sikap,22,0.909,0.805,0.506,1.000,0.831
+pilot,Clara vs Kania,lapis2_ada_elemen,lapis 2,7,1.000,,,,1.000
+pilot,Clara vs Nafia,sikap_kritik_digabung,sikap,23,0.870,0.805,0.565,1.000,0.805
+pilot,Clara vs Nafia,sikap_fan_vs_bukan,sikap,23,0.957,0.907,0.685,1.000,0.919
+pilot,Clara vs Nafia,lapis2_ada_elemen,lapis 2,8,1.000,,,,1.000
+pilot,Kania vs Nafia,sikap_kritik_digabung,sikap,24,0.917,0.875,0.688,1.000,0.875
+pilot,Kania vs Nafia,sikap_fan_vs_bukan,sikap,24,0.958,0.909,0.690,1.000,0.923
+pilot,Kania vs Nafia,lapis2_ada_elemen,lapis 2,8,1.000,,,,1.000

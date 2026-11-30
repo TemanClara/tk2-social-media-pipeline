@@ -1,0 +1,179 @@
+{
+  "Azzahra vs Clara": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 23,
+    "komentar_dengan_beda": 10,
+    "baris_beda_per_kolom": {
+      "sikap": 7,
+      "el_komunitas": 2,
+      "el_afeksi": 2,
+      "el_kontestasi": 3,
+      "ironi": 2,
+      "relevansi": 2,
+      "sentimen": 3,
+      "parasosial": 2,
+      "penanda_pp": 1
+    },
+    "baris_beda_total": 24,
+    "baris_beda_kaskade": 12,
+    "komentar_ragu": 6,
+    "ragu_per_annotator": {
+      "Azzahra": 0,
+      "Clara": 6
+    },
+    "kode_catatan": {
+      "#konteks": 15,
+      "#emoji": 6,
+      "#produksi": 2,
+      "#bahasa": 2,
+      "#pp": 1
+    }
+  },
+  "Azzahra vs Kania": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 23,
+    "komentar_dengan_beda": 13,
+    "baris_beda_per_kolom": {
+      "parasosial": 7,
+      "penanda_pp": 6,
+      "relevansi": 3,
+      "sentimen": 6,
+      "sikap": 7,
+      "el_komunitas": 2,
+      "el_afeksi": 2,
+      "el_kontestasi": 2,
+      "ironi": 2
+    },
+    "baris_beda_total": 37,
+    "baris_beda_kaskade": 19,
+    "komentar_ragu": 5,
+    "ragu_per_annotator": {
+      "Azzahra": 0,
+      "Kania": 5
+    },
+    "kode_catatan": {
+      "#emoji": 3,
+      "#konteks": 3
+    }
+  },
+  "Azzahra vs Nafia": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 23,
+    "komentar_dengan_beda": 13,
+    "baris_beda_per_kolom": {
+      "parasosial": 6,
+      "penanda_pp": 2,
+      "sikap": 6,
+      "el_komunitas": 2,
+      "el_afeksi": 1,
+      "el_kontestasi": 2,
+      "ironi": 1,
+      "relevansi": 4,
+      "sentimen": 8
+    },
+    "baris_beda_total": 32,
+    "baris_beda_kaskade": 17,
+    "komentar_ragu": 4,
+    "ragu_per_annotator": {
+      "Azzahra": 0,
+      "Nafia": 4
+    },
+    "kode_catatan": {
+      "#emoji": 8,
+      "#konteks": 5
+    }
+  },
+  "Clara vs Kania": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 22,
+    "komentar_dengan_beda": 16,
+    "baris_beda_per_kolom": {
+      "parasosial": 8,
+      "penanda_pp": 6,
+      "relevansi": 5,
+      "sentimen": 8,
+      "sikap": 8,
+      "el_komunitas": 4,
+      "el_afeksi": 4,
+      "el_kontestasi": 5,
+      "ironi": 2
+    },
+    "baris_beda_total": 50,
+    "baris_beda_kaskade": 31,
+    "komentar_ragu": 10,
+    "ragu_per_annotator": {
+      "Clara": 6,
+      "Kania": 5
+    },
+    "kode_catatan": {
+      "#konteks": 12,
+      "#emoji": 3,
+      "#produksi": 2,
+      "#bahasa": 2,
+      "#pp": 1
+    }
+  },
+  "Clara vs Nafia": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 23,
+    "komentar_dengan_beda": 15,
+    "baris_beda_per_kolom": {
+      "parasosial": 5,
+      "penanda_pp": 3,
+      "relevansi": 4,
+      "sentimen": 10,
+      "sikap": 8,
+      "el_komunitas": 2,
+      "el_afeksi": 1,
+      "el_kontestasi": 1,
+      "ironi": 1
+    },
+    "baris_beda_total": 35,
+    "baris_beda_kaskade": 17,
+    "komentar_ragu": 9,
+    "ragu_per_annotator": {
+      "Clara": 6,
+      "Nafia": 4
+    },
+    "kode_catatan": {
+      "#konteks": 14,
+      "#emoji": 8,
+      "#produksi": 2,
+      "#bahasa": 2,
+      "#pp": 1
+    }
+  },
+  "Kania vs Nafia": {
+    "komentar": 30,
+    "relevan_menurut_keduanya": 24,
+    "komentar_dengan_beda": 14,
+    "baris_beda_per_kolom": {
+      "relevansi": 3,
+      "sentimen": 10,
+      "sikap": 6,
+      "parasosial": 4,
+      "el_komunitas": 4,
+      "el_afeksi": 3,
+      "el_kontestasi": 4,
+      "ironi": 3,
+      "penanda_pp": 4
+    },
+    "baris_beda_total": 41,
+    "baris_beda_kaskade": 20,
+    "komentar_ragu": 7,
+    "ragu_per_annotator": {
+      "Kania": 5,
+      "Nafia": 4
+    },
+    "kode_catatan": {
+      "#emoji": 5,
+      "#konteks": 2
+    }
+  },
+  "_metode": {
+    "bootstrap_ulang": 2000,
+    "seed": 2026,
+    "kappa": "Cohen, dari label sebelum adjudikasi; syarat item per kolom sama dengan anotasi_tk3",
+    "prevalensi_1_2": "sebaran label annotator pertama dan kedua pada nama pembanding"
+  }
+}

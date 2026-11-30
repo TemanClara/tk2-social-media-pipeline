@@ -1,0 +1,55 @@
+fase,pembanding,kolom,n,persen_sepakat,kappa,ik95_bawah,ik95_atas,tafsir_kappa,ac1_gwet,prevalensi_1,prevalensi_2
+pilot,Azzahra vs Clara,relevansi,30,0.933,0.792,0.441,1.000,substansial,0.921,"relevan 80%, tidak_relevan 20%","relevan 80%, tidak_relevan 20%"
+pilot,Azzahra vs Clara,sentimen,23,0.957,0.927,0.769,1.000,hampir sempurna,0.938,"positif 52%, negatif 35%, netral 13%","positif 52%, negatif 30%, netral 17%"
+pilot,Azzahra vs Clara,sikap,23,0.783,0.696,0.445,0.922,substansial,0.715,"fan_culture 35%, kritik_substantif 4%, kritik_nonsubstantif 30%, lainnya 30%","fan_culture 35%, kritik_substantif 13%, kritik_nonsubstantif 17%, lainnya 35%"
+pilot,Azzahra vs Clara,parasosial,23,1.000,1.000,1.000,1.000,hampir sempurna,1.000,"ya 17%, tidak 83%","ya 17%, tidak 83%"
+pilot,Azzahra vs Clara,penanda_pp,4,0.750,0.600,0.000,1.000,sedang,0.706,"klaim_kedekatan 25%, membela_atas_nama 25%, sapaan 50%","klaim_kedekatan 50%, sapaan 50%"
+pilot,Azzahra vs Clara,el_komunitas,7,1.000,,,,tak terdefinisi,1.000,tidak 100%,tidak 100%
+pilot,Azzahra vs Clara,el_afeksi,7,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Azzahra vs Clara,el_kontestasi,7,0.857,0.000,,,sangat lemah,0.835,tidak 100%,"ya 14%, tidak 86%"
+pilot,Azzahra vs Clara,ironi,23,0.913,0.000,,,sangat lemah,0.905,"ya 9%, tidak 91%",tidak 100%
+pilot,Azzahra vs Kania,relevansi,30,0.900,0.667,0.194,1.000,substansial,0.882,"relevan 80%, tidak_relevan 20%","relevan 83%, tidak_relevan 17%"
+pilot,Azzahra vs Kania,sentimen,23,0.870,0.792,0.535,1.000,substansial,0.810,"positif 48%, negatif 35%, netral 17%","positif 48%, negatif 30%, netral 22%"
+pilot,Azzahra vs Kania,sikap,23,0.826,0.755,0.537,0.938,substansial,0.773,"fan_culture 35%, kritik_substantif 4%, kritik_nonsubstantif 30%, lainnya 30%","fan_culture 43%, kritik_substantif 13%, kritik_nonsubstantif 22%, lainnya 22%"
+pilot,Azzahra vs Kania,parasosial,23,0.826,0.495,-0.045,0.881,sedang,0.736,"ya 17%, tidak 83%","ya 26%, tidak 74%"
+pilot,Azzahra vs Kania,penanda_pp,3,0.333,0.250,0.000,0.400,lemah,0.200,"klaim_kedekatan 33%, sapaan 67%","klaim_kedekatan 33%, panggilan_afektif 67%"
+pilot,Azzahra vs Kania,el_komunitas,8,1.000,,,,tak terdefinisi,1.000,tidak 100%,tidak 100%
+pilot,Azzahra vs Kania,el_afeksi,8,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Azzahra vs Kania,el_kontestasi,8,1.000,,,,tak terdefinisi,1.000,tidak 100%,tidak 100%
+pilot,Azzahra vs Kania,ironi,23,0.913,0.452,-0.095,1.000,sedang,0.897,"ya 9%, tidak 91%","ya 9%, tidak 91%"
+pilot,Azzahra vs Nafia,relevansi,30,0.867,0.524,-0.047,0.889,sedang,0.845,"relevan 80%, tidak_relevan 20%","relevan 87%, tidak_relevan 13%"
+pilot,Azzahra vs Nafia,sentimen,23,0.826,0.729,0.477,0.932,substansial,0.746,"positif 52%, negatif 35%, netral 13%","positif 39%, negatif 35%, netral 26%"
+pilot,Azzahra vs Nafia,sikap,23,0.913,0.876,0.690,1.000,hampir sempurna,0.887,"fan_culture 35%, kritik_substantif 4%, kritik_nonsubstantif 30%, lainnya 30%","fan_culture 39%, kritik_substantif 9%, kritik_nonsubstantif 26%, lainnya 26%"
+pilot,Azzahra vs Nafia,parasosial,23,0.913,0.747,0.281,1.000,substansial,0.868,"ya 17%, tidak 83%","ya 26%, tidak 74%"
+pilot,Azzahra vs Nafia,penanda_pp,4,1.000,1.000,1.000,1.000,hampir sempurna,1.000,"klaim_kedekatan 25%, membela_atas_nama 25%, sapaan 50%","klaim_kedekatan 25%, membela_atas_nama 25%, sapaan 50%"
+pilot,Azzahra vs Nafia,el_komunitas,8,0.875,0.000,,,sangat lemah,0.858,tidak 100%,"ya 12%, tidak 88%"
+pilot,Azzahra vs Nafia,el_afeksi,8,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Azzahra vs Nafia,el_kontestasi,8,0.875,0.000,,,sangat lemah,0.858,tidak 100%,"ya 12%, tidak 88%"
+pilot,Azzahra vs Nafia,ironi,23,0.957,0.646,,,substansial,0.950,"ya 9%, tidak 91%","ya 4%, tidak 96%"
+pilot,Clara vs Kania,relevansi,30,0.833,0.444,-0.059,0.831,sedang,0.804,"relevan 80%, tidak_relevan 20%","relevan 83%, tidak_relevan 17%"
+pilot,Clara vs Kania,sentimen,22,0.864,0.784,0.526,1.000,substansial,0.801,"positif 50%, negatif 32%, netral 18%","positif 45%, negatif 32%, netral 23%"
+pilot,Clara vs Kania,sikap,22,0.864,0.812,0.588,1.000,hampir sempurna,0.821,"fan_culture 32%, kritik_substantif 14%, kritik_nonsubstantif 18%, lainnya 36%","fan_culture 41%, kritik_substantif 14%, kritik_nonsubstantif 23%, lainnya 23%"
+pilot,Clara vs Kania,parasosial,22,0.864,0.582,0.000,1.000,sedang,0.798,"ya 18%, tidak 82%","ya 23%, tidak 77%"
+pilot,Clara vs Kania,penanda_pp,3,0.333,0.250,0.000,0.400,lemah,0.200,"klaim_kedekatan 33%, sapaan 67%","klaim_kedekatan 33%, panggilan_afektif 67%"
+pilot,Clara vs Kania,el_komunitas,7,1.000,,,,tak terdefinisi,1.000,tidak 100%,tidak 100%
+pilot,Clara vs Kania,el_afeksi,7,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Clara vs Kania,el_kontestasi,7,0.857,0.000,,,sangat lemah,0.835,"ya 14%, tidak 86%",tidak 100%
+pilot,Clara vs Kania,ironi,22,0.909,0.000,,,sangat lemah,0.900,tidak 100%,"ya 9%, tidak 91%"
+pilot,Clara vs Nafia,relevansi,30,0.867,0.524,0.000,0.889,sedang,0.845,"relevan 80%, tidak_relevan 20%","relevan 87%, tidak_relevan 13%"
+pilot,Clara vs Nafia,sentimen,23,0.739,0.592,0.297,0.836,sedang,0.619,"positif 52%, negatif 30%, netral 17%","positif 39%, negatif 39%, netral 22%"
+pilot,Clara vs Nafia,sikap,23,0.826,0.760,0.531,0.939,substansial,0.771,"fan_culture 35%, kritik_substantif 13%, kritik_nonsubstantif 17%, lainnya 35%","fan_culture 39%, kritik_substantif 13%, kritik_nonsubstantif 26%, lainnya 22%"
+pilot,Clara vs Nafia,parasosial,23,0.957,0.862,0.465,1.000,hampir sempurna,0.937,"ya 17%, tidak 83%","ya 22%, tidak 78%"
+pilot,Clara vs Nafia,penanda_pp,4,0.750,0.600,0.000,1.000,sedang,0.706,"klaim_kedekatan 50%, sapaan 50%","klaim_kedekatan 25%, membela_atas_nama 25%, sapaan 50%"
+pilot,Clara vs Nafia,el_komunitas,8,0.875,0.000,,,sangat lemah,0.858,tidak 100%,"ya 12%, tidak 88%"
+pilot,Clara vs Nafia,el_afeksi,8,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Clara vs Nafia,el_kontestasi,8,1.000,1.000,,,hampir sempurna,1.000,"ya 12%, tidak 88%","ya 12%, tidak 88%"
+pilot,Clara vs Nafia,ironi,23,0.957,0.000,,,sangat lemah,0.955,tidak 100%,"ya 4%, tidak 96%"
+pilot,Kania vs Nafia,relevansi,30,0.900,0.609,-0.047,1.000,substansial,0.885,"relevan 83%, tidak_relevan 17%","relevan 87%, tidak_relevan 13%"
+pilot,Kania vs Nafia,sentimen,24,0.708,0.551,0.246,0.809,sedang,0.568,"positif 46%, negatif 29%, netral 25%","positif 42%, negatif 33%, netral 25%"
+pilot,Kania vs Nafia,sikap,24,0.875,0.828,0.622,1.000,hampir sempurna,0.835,"fan_culture 38%, kritik_substantif 17%, kritik_nonsubstantif 21%, lainnya 25%","fan_culture 33%, kritik_substantif 8%, kritik_nonsubstantif 25%, lainnya 33%"
+pilot,Kania vs Nafia,parasosial,24,0.958,0.882,0.600,1.000,hampir sempurna,0.936,"ya 21%, tidak 79%","ya 25%, tidak 75%"
+pilot,Kania vs Nafia,penanda_pp,5,0.600,0.444,0.000,1.000,sedang,0.524,"klaim_kedekatan 20%, panggilan_afektif 60%, sapaan 20%","klaim_kedekatan 20%, panggilan_afektif 20%, sapaan 60%"
+pilot,Kania vs Nafia,el_komunitas,8,0.875,0.000,,,sangat lemah,0.858,tidak 100%,"ya 12%, tidak 88%"
+pilot,Kania vs Nafia,el_afeksi,8,1.000,,,,tak terdefinisi,1.000,ya 100%,ya 100%
+pilot,Kania vs Nafia,el_kontestasi,8,0.875,0.000,,,sangat lemah,0.858,tidak 100%,"ya 12%, tidak 88%"
+pilot,Kania vs Nafia,ironi,24,0.875,-0.059,-0.135,0.000,buruk,0.858,"ya 8%, tidak 92%","ya 4%, tidak 96%"
