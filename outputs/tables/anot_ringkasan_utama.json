@@ -1,0 +1,69 @@
+{
+  "Azzahra vs Kania": {
+    "komentar": 150,
+    "relevan_menurut_keduanya": 92,
+    "komentar_dengan_beda": 77,
+    "baris_beda_per_kolom": {
+      "sikap": 53,
+      "sentimen": 40,
+      "el_afeksi": 30,
+      "el_komunitas": 24,
+      "el_kontestasi": 25,
+      "relevansi": 22,
+      "parasosial": 36,
+      "penanda_pp": 22,
+      "ironi": 4
+    },
+    "baris_beda_total": 256,
+    "baris_beda_kaskade": 154,
+    "komentar_ragu": 35,
+    "ragu_per_annotator": {
+      "Azzahra": 0,
+      "Kania": 35
+    },
+    "kode_catatan": {
+      "#konteks": 19,
+      "#emoji": 13,
+      "#pp": 4,
+      "#produksi": 2
+    }
+  },
+  "Clara vs Nafia": {
+    "komentar": 150,
+    "relevan_menurut_keduanya": 115,
+    "komentar_dengan_beda": 80,
+    "baris_beda_per_kolom": {
+      "sentimen": 42,
+      "sikap": 48,
+      "parasosial": 30,
+      "penanda_pp": 15,
+      "el_komunitas": 23,
+      "el_afeksi": 26,
+      "el_kontestasi": 20,
+      "relevansi": 17,
+      "ironi": 16
+    },
+    "baris_beda_total": 237,
+    "baris_beda_kaskade": 122,
+    "komentar_ragu": 69,
+    "ragu_per_annotator": {
+      "Clara": 37,
+      "Nafia": 48
+    },
+    "kode_catatan": {
+      "#konteks": 85,
+      "#emoji": 11,
+      "#produksi": 7,
+      "#antifandom": 4,
+      "#pp": 4,
+      "#bahasa": 1,
+      "#roleplay": 1
+    }
+  },
+  "_metode": {
+    "bootstrap_ulang": 2000,
+    "seed": 2026,
+    "kappa": "Cohen, dari label sebelum adjudikasi; syarat item per kolom sama dengan anotasi_tk3",
+    "prevalensi_1_2": "sebaran label annotator pertama dan kedua pada nama pembanding"
+  }
+}

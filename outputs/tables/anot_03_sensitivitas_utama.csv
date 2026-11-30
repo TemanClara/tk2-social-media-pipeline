@@ -1,0 +1,7 @@
+fase,pembanding,varian,kolom_asal,n,persen_sepakat,kappa,ik95_bawah,ik95_atas,ac1_gwet
+utama,Azzahra vs Kania,sikap_kritik_digabung,sikap,92,0.685,0.511,0.357,0.656,0.535
+utama,Azzahra vs Kania,sikap_fan_vs_bukan,sikap,92,0.793,0.583,0.401,0.739,0.591
+utama,Azzahra vs Kania,lapis2_ada_elemen,lapis 2,32,0.781,0.440,0.043,0.765,0.641
+utama,Clara vs Nafia,sikap_kritik_digabung,sikap,115,0.748,0.613,0.489,0.731,0.628
+utama,Clara vs Nafia,sikap_fan_vs_bukan,sikap,115,0.878,0.677,0.514,0.830,0.805
+utama,Clara vs Nafia,lapis2_ada_elemen,lapis 2,22,0.545,-0.170,-0.364,0.000,0.299

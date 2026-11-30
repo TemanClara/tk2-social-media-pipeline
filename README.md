@@ -32,6 +32,8 @@ src/run_scrape.py        perintah untuk menjalankan scraping
 src/summarize_runs.py    rekap jumlah data seluruh run
 src/make_sample.py       cuplikan teranonimisasi untuk data/sample/ dan docs/evidence/
 src/process.py           gabung run penuh jadi dataset analisis + laporan
+src/anotasi_tk3.py       anotasi TK-3: workbook, kappa, lembar adjudikasi, label emas
+src/anotasi_reliabilitas.py  tabel reliabilitas anotasi (IK 95%, AC1, matriks silang)
 tests/                   tes unit, tanpa jaringan dan tanpa biaya
 third_party/             salinan library omkarcloud untuk TikTok dan Instagram (MIT)
 data/raw/                respons asli dari platform (tidak di-commit)
@@ -67,7 +69,7 @@ Tanpa `make`, langkahnya setara dengan:
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate        # Windows: .venv\Scripts\activate
-pip install -e ".[scrapers]"
+pip install -e ".[scrapers,analysis]"
 cp .env.example .env
 ```
 
@@ -277,6 +279,45 @@ kode. Arti tiap angka di `counts` ada di
 [`docs/scrapers.md`](docs/scrapers.md#perilaku-bersama). `make stats` merekap
 manifest seluruh run menjadi satu tabel.
 
+## Anotasi manual (TK-3)
+
+Sebanyak 300 komentar TikTok dilabeli manual sebagai label emas, mengikuti
+[Codebook Anotasi TK-3 v2.1](https://claude.ai/artifact/Tq4RJKJ8eP2QnfJQSLu1MY).
+Empat annotator bekerja dalam dua pasangan: batch A (Azzahra dan Kania) dan
+batch B (Clara dan Nafia), masing-masing 150 komentar, ditambah 30 komentar
+pilot yang dilabeli keempatnya. Setiap komentar emas dilabeli dua orang.
+
+Workbook disimpan di `data/processed/anotasi_tk3_v2/` dengan nama
+`anotasi_<Nama>.xlsx`, bersama `penugasan.csv` (berisi bulan dan bobot strata).
+Jalankan dari root repo, berurutan:
+
+```bash
+make anotasi-kesepakatan    # kappa per pasangan + adjudikasi_utama.xlsx
+make anotasi-reliabilitas   # tabel agregat untuk laporan, ke outputs/tables/
+# isi kolom label_final di adjudikasi_utama.xlsx, lalu:
+make anotasi-gabung         # label_emas.csv (300 komentar, dengan bulan dan bobot)
+```
+
+| Keluaran | Isi | Masuk repo? |
+|---|---|---|
+| `data/processed/anotasi_tk3_v2/kesepakatan_utama.csv` | Kappa, persen sepakat, prevalensi per pasangan dan kolom | Tidak (salinannya ada di `outputs/tables/`) |
+| `data/processed/anotasi_tk3_v2/adjudikasi_utama.xlsx` | Satu baris per komentar x kolom yang berbeda atau ditandai ragu | Tidak, memuat teks komentar |
+| `data/processed/anotasi_tk3_v2/label_emas.csv` | Label akhir untuk evaluasi model dan estimasi berbobot | Tidak, memuat teks dan ID komentar |
+| `outputs/tables/anot_01_reliabilitas_<fase>.csv` | Kappa Cohen + IK 95% bootstrap, AC1 Gwet, tafsir Landis-Koch, prevalensi per annotator | Ya |
+| `outputs/tables/anot_02_matriks_<fase>.csv` | Matriks silang relevansi, sentimen, dan sikap per pasangan | Ya |
+| `outputs/tables/anot_03_sensitivitas_<fase>.csv` | Kappa bila kategori sikap atau elemen lapis 2 digabung | Ya |
+| `outputs/tables/anot_ringkasan_<fase>.json` | Jumlah komentar beda, baris kaskade, komentar ragu, kode catatan | Ya |
+| `docs/anotasi/log_adjudikasi.md` | Siapa yang memutuskan, ringkasan keputusan, klarifikasi aturan | Ya |
+| `docs/anotasi/codebook_v2.1.pdf` | Ekspor codebook final | Ya |
+
+Kappa selalu dihitung dari label sebelum adjudikasi. Kolom bersyarat dihitung
+hanya pada komentar yang memenuhi syarat menurut kedua annotator (sentimen,
+sikap, parasosial, dan ironi: keduanya `relevan`; `penanda_pp`: keduanya
+`parasosial = ya`; lapis 2: keduanya `fan_culture`), sehingga `n` berbeda per
+kolom. AC1 dilaporkan di samping kappa karena kappa bisa rendah atau tak
+terdefinisi pada kolom berprevalensi timpang walaupun persen sepakatnya tinggi.
+Bootstrap memakai 2.000 sampel ulang dengan seed 2026.
+
 ## Catatan etika
 
 - Hanya mengambil konten dari akun publik; akun privat dilewati.
@@ -290,6 +331,9 @@ manifest seluruh run menjadi satu tabel.
 - Jeda antar permintaan diatur lewat `REQUEST_DELAY_SECONDS` dan diberi
   variasi acak. Status 429 dari X dihormati dengan menunggu sesuai
   `Retry-After` atau `x-rate-limit-reset`.
+- Workbook anotasi, lembar adjudikasi, dan `label_emas.csv` tidak di-commit
+  karena memuat teks dan ID komentar. Yang dipublikasikan hanya tabel agregat
+  `outputs/tables/anot_*`.
 - Data mentah tidak pernah masuk ke repositori publik. Cuplikan di
   `data/sample/` disamarkan lebih jauh (mention diganti, teks dipotong, tautan
   dikosongkan).

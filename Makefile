@@ -41,8 +41,19 @@ stats:  ## Rekap jumlah record per run
 process:  ## Gabung semua run penuh jadi dataset analisis + laporan
 	$(BIN)/python -m src.process
 
+anotasi-kesepakatan:  ## Anotasi TK-3: kappa per pasangan + lembar adjudikasi (fase utama)
+	$(BIN)/python -m src.anotasi_tk3 kesepakatan --fase utama
+
+anotasi-reliabilitas:  ## Anotasi TK-3: tabel reliabilitas agregat ke outputs/tables/
+	$(BIN)/python -m src.anotasi_reliabilitas --fase pilot
+	$(BIN)/python -m src.anotasi_reliabilitas --fase utama
+
+anotasi-gabung:  ## Anotasi TK-3: label_emas.csv dari batch utama + adjudikasi
+	$(BIN)/python -m src.anotasi_tk3 gabung
+
 clean:  ## Hapus cache Python dan log
 	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 	rm -rf logs/*.log
 
-.PHONY: help setup lock smoke test scrape-x scrape-tiktok scrape-instagram stats process clean
+.PHONY: help setup lock smoke test scrape-x scrape-tiktok scrape-instagram stats process \
+	anotasi-kesepakatan anotasi-reliabilitas anotasi-gabung clean

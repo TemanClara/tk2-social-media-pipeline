@@ -197,7 +197,7 @@ def main() -> None:
                         (f"anot_02_matriks_{args.fase}.csv", mat),
                         (f"anot_03_sensitivitas_{args.fase}.csv", sens)):
         with open(out / nama, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=list(baris[0]))
+            w = csv.DictWriter(f, fieldnames=list(baris[0]), lineterminator="\n")
             w.writeheader()
             w.writerows(baris)
     ringkas["_metode"] = {"bootstrap_ulang": args.ulang, "seed": args.seed,
