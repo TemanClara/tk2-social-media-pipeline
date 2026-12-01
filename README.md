@@ -348,3 +348,81 @@ Penilaian ketentuan layanan dan robots.txt per platform ada di
 3. Kania Almyra Bilqist (2306216996)
 4. Nafia Levana Aulia (2306224556)
 CSIE604284 Analitika Media Sosial.
+
+## Analisis TK-3 (bagian sentimen)
+
+Bagian ini menjelaskan cara menjalankan ulang analisis TK-3 (studi kasus Teddy Indra Wijaya, dataset TikTok `dataset_v05`).
+
+### Letak data
+
+Data **tidak** ada di repo ini (`data/processed/` di-ignore git). Unduh dari folder Google Drive privat tim ke `data/processed/`:
+
+| File | Letak lokal | Dipakai oleh |
+|---|---|---|
+| `dataset_v05.parquet` (+ `.metadata.json`) | `data/processed/` | semua notebook |
+| `label_emas.csv` | `data/processed/anotasi_tk3_v2/` | 04 (evaluasi) |
+| `prediksi_sentimen.csv` | `data/processed/` (dibuat oleh 04) | 03 (silang topik × sentimen) |
+
+Repo hanya memuat kode, figur, dan tabel agregat. Tidak ada teks komentar atau username di folder `outputs/`.
+
+### Struktur
+
+```
+notebooks/
+  01_validasi_data.ipynb       validasi data (Nafia)
+  02_deskriptif.ipynb          descriptive analytics (Nafia)
+  03_topik.ipynb               topic modeling (Nafia)
+  04_sentimen_evaluasi.ipynb   sentimen & evaluasi model (Kania)
+outputs/
+  figures/                     figur agregat (PNG)
+  tables/                      tabel agregat (CSV) + sent_ringkasan.json
+requirements-analysis.txt      dependensi analisis
+```
+
+### Urutan menjalankan
+
+Dari akar repo, dengan venv aktif:
+
+```bash
+pip install -r requirements-analysis.txt
+```
+
+1. `01_validasi_data` → 2. `02_deskriptif` → 3. `04_sentimen_evaluasi` (butuh `label_emas.csv` dan tabel bulanan dari 02; menghasilkan `prediksi_sentimen.csv`) → 4. `03_topik` (memakai `prediksi_sentimen.csv` untuk silang topik × sentimen).
+
+Setiap notebook dijalankan dengan *Kernel → Restart & Run All*. Dataset versi lain dipilih lewat variabel lingkungan `DATASET_PATH`. Notebook 04 juga bisa dijalankan di Google Colab: isi `DATA_DIR` di sel CONFIG, lalu salin isi `repo_outputs/` ke `outputs/`.
+
+### Parameter penting (notebook 04)
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| Unit analisis | `item_type == comment`, `eligible == True` | Balasan dipakai untuk RQ3, bukan sentimen |
+| `MODELS` | `w11wo/indonesian-roberta-base-sentiment-classifier`, `Aardiiiiy/indobertweet-base-Indonesian-sentiment-analysis` | Dua kandidat pretrained, tanpa fine-tuning |
+| Baseline | Leksikon InSet (Koto & Rahmaningtyas, 2017) | Jumlah bobot kata; >0 positif, <0 negatif |
+| Kriteria pemilihan | macro-F1 terhadap label emas | CI 95% dari `N_BOOTSTRAP = 1000` |
+| `MAX_LEN` | 128 | Panjang token maksimum per komentar |
+| `SHORT_MAX_TOKENS` | 5 | Batas "komentar pendek" di analisis kesalahan |
+| Bulan berdata sedikit | kolom `n_kecil` di `outputs/tables/desk_02a_bulanan.csv` (notebook 02) | Definisi sama dengan Bagian 4.1; cadangan `MIN_N_PER_MONTH = 30` komentar bila tabel itu belum ada |
+| `PERIODS` | Okt 2024–Sep 2025, Okt 2025–Apr 2026, Mei–Sep 2026 | Periode ringkasan tren, tanpa bulan berdata sedikit |
+| `SEED` | 42 | Seed acak (bootstrap) |
+| `FORCE_RERUN` | `False` | `False` memakai prediksi tersimpan, sehingga Run All cepat dan hasilnya sama |
+
+Revisi model (commit Hugging Face) dan versi library yang dipakai tercatat otomatis di `outputs/tables/sent_ringkasan.json`.
+
+### Keluaran notebook 04
+
+| File | Isi |
+|---|---|
+| `tables/sent_01_evaluasi_ringkas.csv` | macro-F1 (+CI 95%) dan akurasi per kandidat |
+| `tables/sent_02_evaluasi_per_kelas.csv` | precision, recall, F1 per kelas |
+| `tables/sent_03_analisis_kesalahan.csv` | kinerja model terpilih per subkelompok (ironi, komentar pendek, campur kode, sikap) |
+| `tables/sent_04_pasangan_kesalahan.csv` | pasangan label emas → prediksi yang paling sering salah |
+| `tables/sent_05_distribusi_keseluruhan.csv` | distribusi sentimen seluruh komentar eligible |
+| `tables/sent_06_per_bulan.csv` | distribusi per bulan + jumlah komentar |
+| `tables/sent_07_pembanding_label_emas.csv` | distribusi label emas berbobot vs prediksi model |
+| `tables/sent_08_per_sikap.csv` | sentimen menurut sikap (label emas berbobot) |
+| `tables/sent_09_per_periode.csv` | proporsi sentimen per periode (angka tren di Hasil 4.3) |
+| `figures/sent_gambar1_confusion_matrix.png` | confusion matrix ketiga kandidat |
+| `figures/sent_gambar2_per_bulan.png` | proporsi sentimen per bulan |
+| `figures/sent_gambar3_per_sikap.png` | sentimen menurut sikap |
+
+Model Hugging Face diunduh pada 2 Desember 2026.
