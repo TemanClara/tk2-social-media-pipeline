@@ -1,0 +1,5 @@
+model,n,macro_f1,macro_f1_ci_low,macro_f1_ci_high,accuracy
+indobertweet,240,0.518,0.456,0.579,0.529
+roberta_smsa,240,0.471,0.407,0.53,0.538
+leksikon_inset,240,0.393,0.334,0.448,0.421
+baseline_mayoritas,240,0.208,0.186,0.228,0.454

@@ -1,0 +1,4 @@
+sentimen,label_emas_berbobot,ci_low,ci_high,prediksi_indobertweet_seluruh_korpus
+negatif,0.375,0.316,0.446,0.395
+netral,0.198,0.147,0.254,0.348
+positif,0.427,0.362,0.491,0.257
