@@ -323,9 +323,40 @@
   "bulan_n_kecil": [
     "2024-11",
     "2024-12",
+    "2025-01",
     "2025-03",
     "2025-05",
-    "2025-07"
+    "2025-06",
+    "2025-07",
+    "2025-08",
+    "2025-09"
+  ],
+  "aturan_bulan_kecil": "n_kecil dari desk_02a_bulanan.csv (notebook 02)",
+  "per_periode": [
+    {
+      "periode": "Okt 2024 - Sep 2025",
+      "bulan_dipakai": "2024-10, 2025-02, 2025-04",
+      "n": 258,
+      "proporsi_negatif": 0.19,
+      "proporsi_netral": 0.174,
+      "proporsi_positif": 0.636
+    },
+    {
+      "periode": "Okt 2025 - Apr 2026",
+      "bulan_dipakai": "2025-10, 2025-11, 2025-12, 2026-01, 2026-02, 2026-03, 2026-04",
+      "n": 3109,
+      "proporsi_negatif": 0.347,
+      "proporsi_netral": 0.371,
+      "proporsi_positif": 0.282
+    },
+    {
+      "periode": "Mei 2026 - Sep 2026",
+      "bulan_dipakai": "2026-05, 2026-06, 2026-07, 2026-08, 2026-09",
+      "n": 5775,
+      "proporsi_negatif": 0.434,
+      "proporsi_netral": 0.348,
+      "proporsi_positif": 0.218
+    }
   ],
   "per_sikap": [
     {
