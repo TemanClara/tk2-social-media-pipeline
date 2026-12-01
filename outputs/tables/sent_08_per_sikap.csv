@@ -1,0 +1,5 @@
+sikap,n,emas_negatif,emas_netral,emas_positif,model_negatif,model_netral,model_positif,catatan
+fan_culture,78,0.135,0.0,0.865,0.328,0.184,0.488,
+kritik_nonsubstantif,40,1.0,0.0,0.0,0.568,0.235,0.197,
+kritik_substantif,25,1.0,0.0,0.0,0.393,0.486,0.121,
+lainnya,97,0.113,0.484,0.404,0.359,0.502,0.139,

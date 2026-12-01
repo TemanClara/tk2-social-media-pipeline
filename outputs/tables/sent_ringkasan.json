@@ -1,0 +1,392 @@
+{
+  "korpus": {
+    "komentar_eligible": 9350,
+    "duplikat_id_dibuang": 0
+  },
+  "label_emas": {
+    "valid": 240,
+    "dievaluasi": 240,
+    "dikecualikan": 60,
+    "tidak_ditemukan_di_korpus": 0
+  },
+  "model": {
+    "roberta_smsa": {
+      "model": "w11wo/indonesian-roberta-base-sentiment-classifier",
+      "id2label": {
+        "0": "positive",
+        "1": "neutral",
+        "2": "negative"
+      },
+      "revision": null,
+      "transformers": "5.25.0",
+      "device": "cpu"
+    },
+    "indobertweet": {
+      "model": "Aardiiiiy/indobertweet-base-Indonesian-sentiment-analysis",
+      "id2label": {
+        "0": "Negative",
+        "1": "Neutral",
+        "2": "Positive"
+      },
+      "revision": null,
+      "transformers": "5.25.0",
+      "device": "cpu"
+    },
+    "leksikon_inset": {
+      "lexicon": "InSet (Koto & Rahmaningtyas, 2017)",
+      "entries": 9071,
+      "max_phrase_len": 4
+    }
+  },
+  "evaluasi": [
+    {
+      "model": "indobertweet",
+      "n": 240,
+      "macro_f1": 0.518,
+      "macro_f1_ci_low": 0.456,
+      "macro_f1_ci_high": 0.579,
+      "accuracy": 0.529
+    },
+    {
+      "model": "roberta_smsa",
+      "n": 240,
+      "macro_f1": 0.471,
+      "macro_f1_ci_low": 0.407,
+      "macro_f1_ci_high": 0.53,
+      "accuracy": 0.538
+    },
+    {
+      "model": "leksikon_inset",
+      "n": 240,
+      "macro_f1": 0.393,
+      "macro_f1_ci_low": 0.334,
+      "macro_f1_ci_high": 0.448,
+      "accuracy": 0.421
+    },
+    {
+      "model": "baseline_mayoritas",
+      "n": 240,
+      "macro_f1": 0.208,
+      "macro_f1_ci_low": 0.186,
+      "macro_f1_ci_high": 0.228,
+      "accuracy": 0.454
+    }
+  ],
+  "evaluasi_per_kelas": [
+    {
+      "model": "roberta_smsa",
+      "kelas": "negatif",
+      "precision": 0.447,
+      "recall": 0.702,
+      "f1": 0.546,
+      "support": 84
+    },
+    {
+      "model": "roberta_smsa",
+      "kelas": "netral",
+      "precision": 0.333,
+      "recall": 0.17,
+      "f1": 0.225,
+      "support": 47
+    },
+    {
+      "model": "roberta_smsa",
+      "kelas": "positif",
+      "precision": 0.738,
+      "recall": 0.569,
+      "f1": 0.642,
+      "support": 109
+    },
+    {
+      "model": "indobertweet",
+      "kelas": "negatif",
+      "precision": 0.527,
+      "recall": 0.571,
+      "f1": 0.549,
+      "support": 84
+    },
+    {
+      "model": "indobertweet",
+      "kelas": "netral",
+      "precision": 0.313,
+      "recall": 0.553,
+      "f1": 0.4,
+      "support": 47
+    },
+    {
+      "model": "indobertweet",
+      "kelas": "positif",
+      "precision": 0.803,
+      "recall": 0.486,
+      "f1": 0.606,
+      "support": 109
+    },
+    {
+      "model": "leksikon_inset",
+      "kelas": "negatif",
+      "precision": 0.46,
+      "recall": 0.476,
+      "f1": 0.468,
+      "support": 84
+    },
+    {
+      "model": "leksikon_inset",
+      "kelas": "netral",
+      "precision": 0.182,
+      "recall": 0.255,
+      "f1": 0.212,
+      "support": 47
+    },
+    {
+      "model": "leksikon_inset",
+      "kelas": "positif",
+      "precision": 0.563,
+      "recall": 0.45,
+      "f1": 0.5,
+      "support": 109
+    },
+    {
+      "model": "baseline_mayoritas",
+      "kelas": "negatif",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 84
+    },
+    {
+      "model": "baseline_mayoritas",
+      "kelas": "netral",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "support": 47
+    },
+    {
+      "model": "baseline_mayoritas",
+      "kelas": "positif",
+      "precision": 0.454,
+      "recall": 1.0,
+      "f1": 0.625,
+      "support": 109
+    }
+  ],
+  "model_terbaik": "indobertweet",
+  "analisis_kesalahan": [
+    {
+      "dimensi": "ironi",
+      "kelompok": "tidak",
+      "n": 228,
+      "akurasi": 0.544,
+      "macro_f1": 0.532,
+      "catatan": ""
+    },
+    {
+      "dimensi": "ironi",
+      "kelompok": "ya",
+      "n": 12,
+      "akurasi": 0.25,
+      "macro_f1": 0.404,
+      "catatan": "n kecil, jangan disimpulkan"
+    },
+    {
+      "dimensi": "komentar_pendek",
+      "kelompok": "<= 5 kata",
+      "n": 132,
+      "akurasi": 0.53,
+      "macro_f1": 0.529,
+      "catatan": ""
+    },
+    {
+      "dimensi": "komentar_pendek",
+      "kelompok": "lebih panjang",
+      "n": 108,
+      "akurasi": 0.528,
+      "macro_f1": 0.487,
+      "catatan": ""
+    },
+    {
+      "dimensi": "campur_kode",
+      "kelompok": "tidak",
+      "n": 238,
+      "akurasi": 0.529,
+      "macro_f1": 0.519,
+      "catatan": ""
+    },
+    {
+      "dimensi": "campur_kode",
+      "kelompok": "ya (heuristik)",
+      "n": 2,
+      "akurasi": 0.5,
+      "macro_f1": 0.667,
+      "catatan": "n kecil, jangan disimpulkan"
+    },
+    {
+      "dimensi": "sikap",
+      "kelompok": "fan_culture",
+      "n": 78,
+      "akurasi": 0.615,
+      "macro_f1": 0.585,
+      "catatan": ""
+    },
+    {
+      "dimensi": "sikap",
+      "kelompok": "kritik_nonsubstantif",
+      "n": 40,
+      "akurasi": 0.575,
+      "macro_f1": 0.73,
+      "catatan": ""
+    },
+    {
+      "dimensi": "sikap",
+      "kelompok": "kritik_substantif",
+      "n": 25,
+      "akurasi": 0.4,
+      "macro_f1": 0.571,
+      "catatan": ""
+    },
+    {
+      "dimensi": "sikap",
+      "kelompok": "lainnya",
+      "n": 97,
+      "akurasi": 0.474,
+      "macro_f1": 0.45,
+      "catatan": ""
+    }
+  ],
+  "pasangan_kesalahan_teratas": [
+    {
+      "label_emas": "positif",
+      "prediksi": "netral",
+      "jumlah": 32
+    },
+    {
+      "label_emas": "negatif",
+      "prediksi": "netral",
+      "jumlah": 25
+    },
+    {
+      "label_emas": "positif",
+      "prediksi": "negatif",
+      "jumlah": 24
+    },
+    {
+      "label_emas": "netral",
+      "prediksi": "negatif",
+      "jumlah": 19
+    },
+    {
+      "label_emas": "negatif",
+      "prediksi": "positif",
+      "jumlah": 11
+    }
+  ],
+  "distribusi_keseluruhan": [
+    {
+      "sentimen": "negatif",
+      "jumlah": 3697,
+      "proporsi": 0.395
+    },
+    {
+      "sentimen": "netral",
+      "jumlah": 3252,
+      "proporsi": 0.348
+    },
+    {
+      "sentimen": "positif",
+      "jumlah": 2401,
+      "proporsi": 0.257
+    }
+  ],
+  "pembanding_label_emas": [
+    {
+      "sentimen": "negatif",
+      "label_emas_berbobot": 0.375,
+      "ci_low": 0.316,
+      "ci_high": 0.446,
+      "prediksi_indobertweet_seluruh_korpus": 0.395
+    },
+    {
+      "sentimen": "netral",
+      "label_emas_berbobot": 0.198,
+      "ci_low": 0.147,
+      "ci_high": 0.254,
+      "prediksi_indobertweet_seluruh_korpus": 0.348
+    },
+    {
+      "sentimen": "positif",
+      "label_emas_berbobot": 0.427,
+      "ci_low": 0.362,
+      "ci_high": 0.491,
+      "prediksi_indobertweet_seluruh_korpus": 0.257
+    }
+  ],
+  "bulan_n_kecil": [
+    "2024-11",
+    "2024-12",
+    "2025-03",
+    "2025-05",
+    "2025-07"
+  ],
+  "per_sikap": [
+    {
+      "sikap": "fan_culture",
+      "n": 78,
+      "emas_negatif": 0.135,
+      "emas_netral": 0.0,
+      "emas_positif": 0.865,
+      "model_negatif": 0.328,
+      "model_netral": 0.184,
+      "model_positif": 0.488,
+      "catatan": ""
+    },
+    {
+      "sikap": "kritik_nonsubstantif",
+      "n": 40,
+      "emas_negatif": 1.0,
+      "emas_netral": 0.0,
+      "emas_positif": 0.0,
+      "model_negatif": 0.568,
+      "model_netral": 0.235,
+      "model_positif": 0.197,
+      "catatan": ""
+    },
+    {
+      "sikap": "kritik_substantif",
+      "n": 25,
+      "emas_negatif": 1.0,
+      "emas_netral": 0.0,
+      "emas_positif": 0.0,
+      "model_negatif": 0.393,
+      "model_netral": 0.486,
+      "model_positif": 0.121,
+      "catatan": ""
+    },
+    {
+      "sikap": "lainnya",
+      "n": 97,
+      "emas_negatif": 0.113,
+      "emas_netral": 0.484,
+      "emas_positif": 0.404,
+      "model_negatif": 0.359,
+      "model_netral": 0.502,
+      "model_positif": 0.139,
+      "catatan": ""
+    }
+  ],
+  "versi_library": {
+    "python": "3.13.16",
+    "numpy": "2.5.5",
+    "pandas": "3.1.2",
+    "scikit-learn": "1.9.1",
+    "matplotlib": "3.11.2",
+    "torch": null,
+    "transformers": "5.25.0"
+  },
+  "parameter": {
+    "MAX_LEN": 128,
+    "SHORT_MAX_TOKENS": 5,
+    "MIN_N_PER_MONTH": 30,
+    "N_BOOTSTRAP": 1000,
+    "SEED": 42
+  }
+}

@@ -1,0 +1,13 @@
+model,kelas,precision,recall,f1,support
+roberta_smsa,negatif,0.447,0.702,0.546,84
+roberta_smsa,netral,0.333,0.17,0.225,47
+roberta_smsa,positif,0.738,0.569,0.642,109
+indobertweet,negatif,0.527,0.571,0.549,84
+indobertweet,netral,0.313,0.553,0.4,47
+indobertweet,positif,0.803,0.486,0.606,109
+leksikon_inset,negatif,0.46,0.476,0.468,84
+leksikon_inset,netral,0.182,0.255,0.212,47
+leksikon_inset,positif,0.563,0.45,0.5,109
+baseline_mayoritas,negatif,0.0,0.0,0.0,84
+baseline_mayoritas,netral,0.0,0.0,0.0,47
+baseline_mayoritas,positif,0.454,1.0,0.625,109
