@@ -1,0 +1,26 @@
+topik,label,kelompok,n,porsi_korpus,kata_kunci,npmi,n_video,porsi_video_teratas,porsi_teks_unik,stabilitas_jaccard
+-1,Tidak tergolong (outlier),Tidak tergolong (outlier),1544,0.4894,,,140,0.0233,0.9948,
+0,Figur dan presiden,Kritik terhadap figur dan jabatannya,140,0.0444,"presiden, wakil, wakil presiden, menteri, presidennya, ajudan presiden, presiden cemburu, politik, milih presiden, nggk",-0.2263,50,0.0857,0.9929,0.972
+1,Candaan 'cabut dulu',"Candaan, romantisasi & fandom",128,0.0406,"papah, kentut, sebel, usil, sayang, suruh turun, cabut, elah, kasus, cabut kentut",-0.4357,76,0.0469,0.9844,0.534
+2,Jabatan dan militer,Kritik terhadap figur dan jabatannya,125,0.0396,"tentara, perang, jabatan, tni, pejabat, pangkat, pensiun, kerja, marinir, uu tni",-0.2425,53,0.096,0.976,0.788
+3,Tawa dan candaan,"Candaan, romantisasi & fandom",114,0.0361,"musik, gatel, ngajak, bro, kn, hp, salim, senyum, gas, byk",-0.4874,70,0.0526,1.0,0.936
+4,Harga dan ekonomi,"Kritik pemerintahan, ekonomi & politik",106,0.0336,"harga, duit, mahal, uang, harga sembako, sembako, naik, pajak, murah, bbm",-0.028,43,0.1604,1.0,0.903
+5,Campuran,Campuran,85,0.0269,"makan pop, makan, pop mie, pop, mie, dali, ajudan, gx, tiktok, kirain",-0.345,58,0.0353,1.0,0.51
+6,Campuran,Campuran,84,0.0266,"cetar, terpantau, tangkap, pake baju, cabut gibran, bini, fix, matanya, gibran nelpon, pake",-0.4829,55,0.0476,0.9881,0.84
+7,Perilaku dan kinerja figur,Kritik terhadap figur dan jabatannya,80,0.0254,"namanya, marah, pink, kinerja, buang, wajar, jogetnya, merasa, seharusnya, nyuruh",-0.514,48,0.0625,0.9875,0.652
+8,Kondisi negara dan 'ibu negara',"Kritik pemerintahan, ekonomi & politik",71,0.0225,"negara, pemerintah, ibu negara, ibu, pemerintahan, barang, pemimpin, joged, gratis, anti kritik",-0.3959,39,0.1831,0.9718,0.945
+9,Sebutan nama dan candaan,"Candaan, romantisasi & fandom",69,0.0219,"bunga, pose, mode, bawah, mayor, lama lama, istimewa, hilang, cowok, lama",-0.4768,42,0.0725,1.0,0.521
+10,Campuran,Campuran,61,0.0193,"bukanya, jarang, omon, tanpa, tiw, ilang, pk seskab, setara, mesra, ngefans",-0.4874,40,0.0656,1.0,0.877
+11,Romantisasi dan cemburu,"Candaan, romantisasi & fandom",58,0.0184,"cemburu, istrinya, istri, wowo cemburu, suami takut, iri, suaminya, suami, ihh, cemburuan",-0.3329,29,0.1034,1.0,0.991
+12,Ekspresi afektif ber-emoji,Ekspresi afektif & slang (bukan kritik),53,0.0168,"salim, gakuat, inii, hujan, payung, rasa, ajak, jaman, diganti, deket",-0.4803,42,0.0755,1.0,0.59
+13,Sikap figur,Kritik terhadap figur dan jabatannya,50,0.0158,"baik baik, sunyi, baik, menatap, raja, sedang, istana, malam, mayor, bersama",-0.1739,32,0.08,0.98,0.798
+14,Penyesalan pilihan pemilu,"Kritik pemerintahan, ekonomi & politik",48,0.0152,"pilih prabowo, nyesal pilih, nyesel pilih, pilih, gibran, prabowo, nyesal, prabowo turun, nyesel, jawa",-0.2519,27,0.2292,0.9375,0.95
+15,Sebutan nama dan candaan,"Candaan, romantisasi & fandom",48,0.0152,"fans, fuji, gmna, mimpi, pdhl, klu, mending, bowtie, fyp, dlu",-0.3638,39,0.0625,1.0,0.83
+16,Romantisasi dan cemburu,"Candaan, romantisasi & fandom",46,0.0146,"cinta, jatuh cinta, jatuh, buta, cinta buta, cinta susah, menasehati sedang, menasehati, sedang jatuh, pacaran",-0.3115,21,0.2174,0.9783,0.759
+17,"Video, foto, dan rekaman",Konten & media,40,0.0127,"selfie, foto, video, rekaman, kamera, sound, kebiasaan, guna, latar, berdua",-0.3365,21,0.125,1.0,0.839
+18,Perbandingan presiden dan era Jokowi,"Kritik pemerintahan, ekonomi & politik",39,0.0124,"jokowi, sekelas presiden, bowo, sekelas, bawahan, president, mobil, macam, menteri, mentri",-0.2123,24,0.1282,1.0,0.915
+19,Keluarga dan emak-emak,"Candaan, romantisasi & fandom",38,0.012,"agnes, papa, umur, ibu, ayahnya, senyum, emak, anak, pantesan, raja",-0.2707,22,0.3421,1.0,0.818
+20,Ekspresi afektif ber-emoji,Ekspresi afektif & slang (bukan kritik),34,0.0108,"kahh, ingetin, mentang, kamera, aduh, baca komen, nunggu, smp, sumala, gedek",-0.4301,25,0.1176,1.0,0.163
+21,Ekspresi afektif ber-emoji,Ekspresi afektif & slang (bukan kritik),32,0.0101,"tiw, puter, alloh, info, bengek, ko mirip, sekrng, eeh, gausah, isinya",-0.4618,30,0.0625,1.0,0.354
+22,Seruan slang,Ekspresi afektif & slang (bukan kritik),32,0.0101,"sial, inii, sialan, parah, merinding sialan, sensi, tlg, bangun, edit, astaga",-0.4388,26,0.0625,1.0,0.423
+23,Fitnah dan pembelaan figur,Pembelaan figur,30,0.0095,"fitnah, dosa, personal, gosip, haters, bukti, sederhana, kritik, komentar, laki",-0.4341,17,0.1667,1.0,0.438

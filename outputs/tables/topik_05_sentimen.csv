@@ -1,0 +1,27 @@
+label,porsi_negatif,porsi_netral,porsi_positif,n
+Campuran,0.5262,0.3148,0.159,629
+Cinta dan romantisasi pasangan,0.5111,0.1889,0.3,90
+Doa sehat dan sukses,0.0723,0.1446,0.7831,83
+Ekspresi afektif ber-emoji,0.4633,0.254,0.2827,803
+Gemas dan lucu,0.3333,0.1765,0.4902,51
+Harga dan kondisi ekonomi,0.5594,0.2921,0.1485,202
+Indonesia dan kebangsaan,0.2125,0.275,0.5125,80
+"Istri, suami, dan jodoh",0.3947,0.3289,0.2763,76
+Jabatan dan tugas Seskab,0.433,0.299,0.268,97
+Julukan 'ibu negara',0.5669,0.189,0.2441,127
+Keluarga figur,0.3851,0.2432,0.3716,148
+Militer dan pangkat,0.5417,0.2292,0.2292,96
+Pakaian dan seragam,0.3556,0.2,0.4444,45
+Penilaian perilaku figur,0.6442,0.1779,0.1779,163
+Perbandingan era Jokowi,0.3659,0.2195,0.4146,41
+Pertanyaan identitas tokoh,0.2143,0.7143,0.0714,56
+Pilihan pemilu Prabowo-Gibran,0.4771,0.2752,0.2477,109
+Pujian ganteng,0.1404,0.2105,0.6491,57
+Salam dan sapaan,0.045,0.4324,0.5225,111
+Sebutan nama dan pangkat,0.3423,0.2954,0.3623,853
+Sebutan presiden,0.4529,0.2492,0.2979,329
+Suara figur,0.3281,0.4844,0.1875,64
+Sumber video dan foto,0.4062,0.4688,0.125,64
+Tawa dan candaan,0.5228,0.3147,0.1624,197
+Tidak tergolong (outlier),0.4232,0.3309,0.2458,2762
+Ungkapan religius,0.2109,0.1328,0.6562,128

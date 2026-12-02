@@ -1,0 +1,10 @@
+kelompok,porsi_negatif,porsi_netral,porsi_positif,n
+Campuran,0.5262,0.3148,0.159,629
+Candaan & julukan,0.5401,0.2654,0.1944,324
+Kekaguman & afeksi,0.4255,0.2598,0.3147,1020
+Konten & identitas,0.3167,0.5833,0.1,120
+Peran publik & militer,0.559,0.2247,0.2163,356
+"Politik, pemerintahan & ekonomi",0.4547,0.2654,0.2799,761
+Romantisasi & relasi personal,0.4236,0.2484,0.328,314
+"Sapaan, salam & doa",0.2809,0.28,0.4391,1175
+Tidak tergolong (outlier),0.4232,0.3309,0.2458,2762

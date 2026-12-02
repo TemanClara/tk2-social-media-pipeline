@@ -1,0 +1,10 @@
+kelompok,n,porsi,n_video,porsi_video_teratas,stabilitas
+Tidak tergolong (outlier),2762,0.3702,144,0.0188,
+"Sapaan, salam & doa",1175,0.1575,133,0.0519,0.974
+Kekaguman & afeksi,1020,0.1367,137,0.0314,0.468
+"Politik, pemerintahan & ekonomi",761,0.102,102,0.0539,0.844
+Campuran,629,0.0843,125,0.027,0.628
+Peran publik & militer,356,0.0477,106,0.0365,0.833
+Candaan & julukan,324,0.0434,100,0.0494,0.847
+Romantisasi & relasi personal,314,0.0421,96,0.051,0.914
+Konten & identitas,120,0.0161,61,0.0917,0.952
