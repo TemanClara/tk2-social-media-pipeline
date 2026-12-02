@@ -22,6 +22,18 @@ Semua `--mask-mentions`, `--window periode`, `--tiktok-sort likes`. Video dan
 komentar yang sudah tersimpan dilewati otomatis di run berikutnya
 (`_seen_tiktok.txt`), dan `src/process.py` mencatat 0 duplikat antar-run.
 
+## Run tambahan balasan (1 Des 2026)
+
+Run `tiktok_20261201_152835` (`src/scrape_balasan_target.py`, 5 halaman
+balasan) mengambil ulang balasan untuk 24 komentar kritis berlabel emas yang
+belum punya utas di `dataset_v05`. Sebanyak 85 balasan baru tertulis. Hasil
+penggabungannya adalah `dataset_v06`.
+
+| Berkas | Isi |
+|---|---|
+| `dataset_v06.report.md` | 21.735 record, 18.849 eligible; alur jumlah data dan kelengkapan kolom |
+| `dataset_v06.metadata.json` | Run yang dipakai, parameter processing, versi library, commit |
+
 ## Tangkapan layar (28 Okt 2026)
 
 Diambil dari branch `main` (commit `dea852f`). Run uji pada

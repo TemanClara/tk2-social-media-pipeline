@@ -1,13 +1,22 @@
-# Pipeline Pengumpulan Data Analitika Media Sosial (TK-2)
+# Hubungan Parasosial dan Fan Culture terhadap Teddy Indra Wijaya di TikTok
 
-Pengumpulan data percakapan publik mengenai **Teddy Indra Wijaya** di TikTok,
-sebagai tindak lanjut proposal TK-1 "Analisis Hubungan Parasosial dan Fan
-Culture terhadap Figur Pemerintahan Non-Elektoral di Media Sosial".
+Repo tugas kelompok CSIE604284 Analitika Media Sosial. Isinya kode pengumpulan
+data (TK-2) dan analisis (TK-3) untuk penelitian "Analisis Hubungan Parasosial
+dan Fan Culture terhadap Figur Pemerintahan Non-Elektoral di Media Sosial".
 
 Dataset akhir hanya berasal dari **TikTok** (alasannya
 di [`docs/decisions.md`](docs/decisions.md#6-fokus-satu-platform-tiktok)).
 Scraper X dan Instagram tetap ada di repo dan sudah diuji, tetapi tidak dipakai
 untuk dataset akhir.
+
+Versi dataset yang dipakai:
+
+- `dataset_v05` (25 Okt 2026): 21.650 record, 18.783 eligible. Dipakai untuk
+  semua analisis komentar (deskriptif, anotasi, sentimen, topik).
+- `dataset_v06` (1 Des 2026): `v05` ditambah 85 balasan yang diambil ulang untuk
+  24 komentar kritis berlabel emas. Total 21.735 record, 18.849 eligible.
+  Dipakai untuk RQ3. Komentar dan video di kedua versi sama persis, jadi angka
+  analisis komentar tidak berubah.
 
 ## Pertanyaan penelitian dan datanya
 
@@ -32,6 +41,7 @@ src/run_scrape.py        perintah untuk menjalankan scraping
 src/summarize_runs.py    rekap jumlah data seluruh run
 src/make_sample.py       cuplikan teranonimisasi untuk data/sample/ dan docs/evidence/
 src/process.py           gabung run penuh jadi dataset analisis + laporan
+src/scrape_balasan_target.py  ambil ulang balasan untuk komentar tertentu (RQ3)
 src/anotasi_tk3.py       anotasi TK-3: workbook, kappa, lembar adjudikasi, label emas
 src/anotasi_reliabilitas.py  tabel reliabilitas anotasi (IK 95%, AC1, matriks silang)
 tests/                   tes unit, tanpa jaringan dan tanpa biaya
@@ -43,6 +53,9 @@ data/sample/             contoh kecil teranonimisasi sebagai bukti
 docs/scrapers.md         cara kerja tiap scraper, semua opsi, hasil uji coba
 docs/decisions.md        keputusan API vs scraping, ketentuan layanan, fokus TikTok
 docs/evidence/           tangkapan layar dan cuplikan bukti scraping
+docs/anotasi/            codebook anotasi dan log adjudikasi
+notebooks/               notebook analisis TK-3 (01–04)
+outputs/                 tabel dan gambar agregat hasil analisis
 logs/                    log tiap run (tidak di-commit)
 ```
 
@@ -204,6 +217,22 @@ dan tetap dipakai `src.process` (status `interrupted` di manifest). Karena
 sumber ditelusuri berurutan (kata kunci dulu, lalu hashtag), run yang
 dihentikan di tengah membuat sumber terakhir kurang terwakili.
 
+### Run tambahan balasan (1 Des 2026)
+
+Run B hanya mengambil satu halaman balasan, sehingga sebagian komentar kritis
+di label emas tidak punya utas. Untuk RQ3, balasan komentar tersebut diambil
+ulang dengan:
+
+```bash
+.venv/bin/python -m src.scrape_balasan_target --dry-run   # lihat daftar komentar induk
+.venv/bin/python -m src.scrape_balasan_target             # bawaan 5 halaman balasan
+make process                                             # hasilnya dataset_v06
+```
+
+Komentar induk dipilih dari `label_emas.csv`: relevan, sikap kritik
+(substantif atau nonsubstantif), punya balasan menurut platform, dan belum ada
+balasannya di dataset. `PSEUDONYM_SALT` harus sama dengan run sebelumnya.
+
 ### Dari data mentah ke dataset analisis
 
 Setelah semua run penuh selesai:
@@ -251,8 +280,8 @@ platform. Contoh bentuknya (nilai dikarang untuk ilustrasi):
  "_scraped_at": "2026-10-19T02:00:00+00:00", "_run_id": "tiktok_20261019_090000"}
 ```
 
-Arti lengkap tiap kolom ada di [`data/README.md`](data/README.md). Yang
-paling sering keliru dibaca:
+Arti lengkap tiap kolom ada di [`data/README.md`](data/README.md). Beberapa
+hal yang perlu diperhatikan:
 
 - **`comment` dan `reply` berbeda.** `comment` menanggapi unggahan, `reply` di
   TikTok menanggapi komentar. Di X semua tanggapan adalah `reply`, dan
@@ -279,17 +308,54 @@ kode. Arti tiap angka di `counts` ada di
 [`docs/scrapers.md`](docs/scrapers.md#perilaku-bersama). `make stats` merekap
 manifest seluruh run menjadi satu tabel.
 
-## Anotasi manual (TK-3)
+## Analisis TK-3
 
-Sebanyak 300 komentar TikTok dilabeli manual sebagai label emas, mengikuti
-[Codebook Anotasi TK-3 v2.1](https://claude.ai/artifact/Tq4RJKJ8eP2QnfJQSLu1MY).
-Empat annotator bekerja dalam dua pasangan: batch A (Azzahra dan Kania) dan
-batch B (Clara dan Nafia), masing-masing 150 komentar, ditambah 30 komentar
-pilot yang dilabeli keempatnya. Setiap komentar emas dilabeli dua orang.
+Semua notebook dijalankan dari akar repo dengan venv aktif:
+
+```bash
+pip install -r requirements-analysis.txt
+```
+
+### Letak data
+
+Data tidak ada di repo (`data/processed/` di-ignore). Unduh dari folder Google
+Drive privat kelompok ke lokasi berikut:
+
+| File | Letak lokal | Dipakai oleh |
+|---|---|---|
+| `dataset_v05.parquet` (+ `.metadata.json`) | `data/processed/` | notebook 01–04 |
+| `anotasi_<Nama>.xlsx`, `penugasan.csv`, `adjudikasi_utama.xlsx` | `data/processed/anotasi_tk3_v2/` | `src/anotasi_tk3.py` |
+| `label_emas.csv` | `data/processed/anotasi_tk3_v2/` | 04, `scrape_balasan_target` |
+| `prediksi_sentimen.csv` | `data/processed/` (dibuat oleh 04) | 03 |
+
+Dataset lain bisa dipilih lewat variabel lingkungan `DATASET_PATH`.
+
+### Urutan
+
+| Urutan | Notebook / perintah | Isi | Keluaran utama |
+|---|---|---|---|
+| 1 | `notebooks/01_validasi_data.ipynb` | Struktur kolom, data kosong, duplikat, relasi induk–anak, alur filter eligible | `outputs/tables/val_*` |
+| 2 | `notebooks/02_deskriptif.ipynb` | Volume per bulan, peristiwa pemicu, konsentrasi per video, engagement, tagar dan sebutan figur di caption | `outputs/tables/desk_*`, `outputs/figures/desk_gambar1–3` |
+| 3 | `make anotasi-kesepakatan`, `make anotasi-reliabilitas`, `make anotasi-gabung` | Kappa per pasangan, tabel reliabilitas, label emas | `outputs/tables/anot_*`, `label_emas.csv` (privat) |
+| 4 | `notebooks/04_sentimen_evaluasi.ipynb` | Tiga kandidat model, evaluasi terhadap label emas, distribusi sentimen | `outputs/tables/sent_*`, `outputs/figures/sent_gambar1–3`, `prediksi_sentimen.csv` (privat) |
+| 5 | `notebooks/03_topik.ipynb` | BERTopic model umum dan model komentar negatif, silang topik × sentimen | `outputs/tables/topik_*`, `outputs/figures/topik_gambar1–4` |
+
+Notebook 03 dijalankan setelah 04 karena memakai `prediksi_sentimen.csv`.
+Kalau file itu belum ada, bagian silang sentimen dan model komentar negatif
+dilewati. Setiap notebook dijalankan dengan *Kernel → Restart & Run All*.
+
+### Anotasi manual
+
+Sebanyak 300 komentar dilabeli manual sebagai label emas dengan codebook v2.1
+([`docs/anotasi/codebook_v2.1.pdf`](docs/anotasi/codebook_v2.1.pdf)). Sampel
+diambil bertingkat per bulan (minimal 2 komentar per bulan, maksimal 5 per
+video, seed 2026), dan setiap komentar diberi bobot strata. Empat anotator
+bekerja dalam dua pasangan: batch A (Azzahra dan Kania) dan batch B (Clara dan
+Nafia), masing-masing 150 komentar, ditambah 30 komentar pilot yang dilabeli
+berempat.
 
 Workbook disimpan di `data/processed/anotasi_tk3_v2/` dengan nama
-`anotasi_<Nama>.xlsx`, bersama `penugasan.csv` (berisi bulan dan bobot strata).
-Jalankan dari root repo, berurutan:
+`anotasi_<Nama>.xlsx`, bersama `penugasan.csv` (bulan dan bobot strata).
 
 ```bash
 make anotasi-kesepakatan    # kappa per pasangan + adjudikasi_utama.xlsx
@@ -298,25 +364,95 @@ make anotasi-reliabilitas   # tabel agregat untuk laporan, ke outputs/tables/
 make anotasi-gabung         # label_emas.csv (300 komentar, dengan bulan dan bobot)
 ```
 
+Jangan jalankan `make anotasi-kesepakatan` lagi setelah `label_final` diisi,
+karena lembar adjudikasi akan ditimpa.
+
 | Keluaran | Isi | Masuk repo? |
 |---|---|---|
 | `data/processed/anotasi_tk3_v2/kesepakatan_utama.csv` | Kappa, persen sepakat, prevalensi per pasangan dan kolom | Tidak (salinannya ada di `outputs/tables/`) |
 | `data/processed/anotasi_tk3_v2/adjudikasi_utama.xlsx` | Satu baris per komentar x kolom yang berbeda atau ditandai ragu | Tidak, memuat teks komentar |
 | `data/processed/anotasi_tk3_v2/label_emas.csv` | Label akhir untuk evaluasi model dan estimasi berbobot | Tidak, memuat teks dan ID komentar |
-| `outputs/tables/anot_01_reliabilitas_<fase>.csv` | Kappa Cohen + IK 95% bootstrap, AC1 Gwet, tafsir Landis-Koch, prevalensi per annotator | Ya |
+| `outputs/tables/anot_01_reliabilitas_<fase>.csv` | Kappa Cohen + IK 95% bootstrap, AC1 Gwet, tafsir Landis-Koch, prevalensi per anotator | Ya |
 | `outputs/tables/anot_02_matriks_<fase>.csv` | Matriks silang relevansi, sentimen, dan sikap per pasangan | Ya |
 | `outputs/tables/anot_03_sensitivitas_<fase>.csv` | Kappa bila kategori sikap atau elemen lapis 2 digabung | Ya |
 | `outputs/tables/anot_ringkasan_<fase>.json` | Jumlah komentar beda, baris kaskade, komentar ragu, kode catatan | Ya |
-| `docs/anotasi/log_adjudikasi.md` | Siapa yang memutuskan, ringkasan keputusan, klarifikasi aturan | Ya |
-| `docs/anotasi/codebook_v2.1.pdf` | Ekspor codebook final | Ya |
+| `docs/anotasi/log_adjudikasi.md` | Cara adjudikasi, ringkasan keputusan, klarifikasi aturan | Ya |
+| `docs/anotasi/codebook_v2.1.pdf` | Codebook final | Ya |
 
-Kappa selalu dihitung dari label sebelum adjudikasi. Kolom bersyarat dihitung
-hanya pada komentar yang memenuhi syarat menurut kedua annotator (sentimen,
-sikap, parasosial, dan ironi: keduanya `relevan`; `penanda_pp`: keduanya
-`parasosial = ya`; lapis 2: keduanya `fan_culture`), sehingga `n` berbeda per
-kolom. AC1 dilaporkan di samping kappa karena kappa bisa rendah atau tak
-terdefinisi pada kolom berprevalensi timpang walaupun persen sepakatnya tinggi.
+Kappa dihitung dari label sebelum adjudikasi. Kolom bersyarat hanya dihitung
+pada komentar yang memenuhi syarat menurut kedua anotator (sentimen, sikap,
+parasosial, dan ironi: keduanya `relevan`; `penanda_pp`: keduanya
+`parasosial = ya`; lapis 2: keduanya `fan_culture`), jadi `n` berbeda per
+kolom. AC1 ikut dilaporkan karena kappa bisa rendah atau tak terdefinisi pada
+kolom yang hampir semua isinya "tidak", walaupun persen sepakatnya tinggi.
 Bootstrap memakai 2.000 sampel ulang dengan seed 2026.
+
+Adjudikasi dibantu Claude (Anthropic). Prosedur dan alasannya ada di
+[`docs/anotasi/log_adjudikasi.md`](docs/anotasi/log_adjudikasi.md).
+
+### Parameter penting: sentimen (notebook 04)
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| Unit analisis | `item_type == comment`, `eligible == True` | Balasan dipakai untuk RQ3, bukan sentimen |
+| `MODELS` | `w11wo/indonesian-roberta-base-sentiment-classifier`, `Aardiiiiy/indobertweet-base-Indonesian-sentiment-analysis` | Dua kandidat pretrained, tanpa fine-tuning |
+| Baseline | Leksikon InSet (Koto & Rahmaningtyas, 2017) | Jumlah bobot kata; >0 positif, <0 negatif |
+| Kriteria pemilihan | macro-F1 terhadap label emas | CI 95% dari `N_BOOTSTRAP = 1000` |
+| `MAX_LEN` | 128 | Panjang token maksimum per komentar |
+| `SHORT_MAX_TOKENS` | 5 | Batas "komentar pendek" di analisis kesalahan |
+| Bulan berdata sedikit | kolom `n_kecil` di `outputs/tables/desk_02a_bulanan.csv` | Sama dengan notebook 02; cadangan `MIN_N_PER_MONTH = 30` bila tabel itu belum ada |
+| `PERIODS` | Okt 2024–Sep 2025, Okt 2025–Apr 2026, Mei–Sep 2026 | Periode ringkasan tren, tanpa bulan berdata sedikit |
+| `SEED` | 42 | Seed bootstrap |
+| `FORCE_RERUN` | `False` | `False` memakai prediksi tersimpan, jadi Run All cepat dan hasilnya sama |
+
+Revisi model (commit Hugging Face) dan versi library tercatat di
+`outputs/tables/sent_ringkasan.json`. Model diunduh pada 2 Desember 2026.
+Notebook 04 juga bisa dijalankan di Google Colab: isi `DATA_DIR` di sel CONFIG,
+lalu salin isi `repo_outputs/` ke `outputs/`.
+
+| Keluaran | Isi |
+|---|---|
+| `tables/sent_01_evaluasi_ringkas.csv` | macro-F1 (+CI 95%) dan akurasi per kandidat |
+| `tables/sent_02_evaluasi_per_kelas.csv` | precision, recall, F1 per kelas |
+| `tables/sent_03_analisis_kesalahan.csv` | kinerja model terpilih per subkelompok (ironi, komentar pendek, campur kode, sikap) |
+| `tables/sent_04_pasangan_kesalahan.csv` | pasangan label emas → prediksi yang paling sering salah |
+| `tables/sent_05_distribusi_keseluruhan.csv` | distribusi sentimen seluruh komentar eligible |
+| `tables/sent_06_per_bulan.csv` | distribusi per bulan + jumlah komentar |
+| `tables/sent_07_pembanding_label_emas.csv` | distribusi label emas berbobot vs prediksi model |
+| `tables/sent_08_per_sikap.csv` | sentimen menurut sikap (label emas berbobot) |
+| `tables/sent_09_per_periode.csv` | proporsi sentimen per periode |
+| `figures/sent_gambar1_confusion_matrix.png` | confusion matrix ketiga kandidat |
+| `figures/sent_gambar2_per_bulan.png` | proporsi sentimen per bulan |
+| `figures/sent_gambar3_per_sikap.png` | sentimen menurut sikap |
+
+### Parameter penting: topik (notebook 03)
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| `MIN_KATA` | 3 | Komentar dengan kurang dari 3 kata berhuruf tidak dimodelkan; korpus jadi 7.461 komentar |
+| `MODEL_EMBEDDING` | `paraphrase-multilingual-MiniLM-L12-v2` | Model embedding multibahasa |
+| `UMAP_PARAM` | 15 tetangga, 5 dimensi, `min_dist` 0, kosinus | Reduksi dimensi, seed 42 |
+| `GRID_MCS`, `METODE_KLASTER` | 15, 25, 40, 60, 100 × eom/leaf | Grid `min_cluster_size` HDBSCAN yang dibandingkan |
+| `KONFIG_TERPILIH` | (40, eom) | Konfigurasi model umum: 32 topik |
+| `BATAS_OUTLIER`, `BATAS_K`, `BATAS_TOPIK_TERBESAR` | 50%, 5–40 topik, 35% | Syarat konfigurasi yang dipertimbangkan |
+| `MIN_DF_DOKUMEN` | 5 | Kata penciri harus muncul di minimal 5 komentar |
+| `SEED_STABILITAS` | 7, 2026 | Seed untuk uji stabilitas; topik dengan Jaccard < 0,5 ditandai ‡ |
+| `GRID_MCS_NEGATIF` | 8, 12, 20, 30 | Grid model komentar negatif (3.155 komentar); terpilih (30, leaf), 24 topik |
+
+Label topik diisi manual di `config/topik_label.csv` dan
+`config/topik_label_negatif.csv`. Contoh komentar untuk membaca tiap topik
+ditulis ke `data/processed/topik_tinjau*.xlsx` (privat). Notebook mengecek
+jumlah komentar dan tiga kata kunci tiap topik; kalau model berubah, label
+lama tidak dipasang dan notebook menampilkan peringatan.
+
+| Keluaran | Isi |
+|---|---|
+| `tables/topik_02_grid.csv`, `topik_06_grid_negatif.csv` | Perbandingan konfigurasi (jumlah topik, outlier, NPMI, diversity) |
+| `tables/topik_03_info.csv`, `topik_07_info_negatif.csv` | Kata kunci, ukuran, NPMI, stabilitas per topik |
+| `tables/topik_03b_label.csv`, `topik_03c_kelompok.csv`, `topik_07b_label_negatif.csv` | Label dan kelompok tema |
+| `tables/topik_04_bulanan.csv`, `topik_04b_bulanan_kelompok.csv` | Prevalensi per bulan |
+| `tables/topik_05_sentimen.csv`, `topik_05b_sentimen_kelompok.csv` | Topik × prediksi sentimen |
+| `figures/topik_gambar1b_kelompok.png` … `topik_gambar4_negatif.png` | Gambar 4.5–4.8 di laporan |
 
 ## Catatan etika
 
@@ -331,9 +467,9 @@ Bootstrap memakai 2.000 sampel ulang dengan seed 2026.
 - Jeda antar permintaan diatur lewat `REQUEST_DELAY_SECONDS` dan diberi
   variasi acak. Status 429 dari X dihormati dengan menunggu sesuai
   `Retry-After` atau `x-rate-limit-reset`.
-- Workbook anotasi, lembar adjudikasi, dan `label_emas.csv` tidak di-commit
-  karena memuat teks dan ID komentar. Yang dipublikasikan hanya tabel agregat
-  `outputs/tables/anot_*`.
+- Workbook anotasi, lembar adjudikasi, `label_emas.csv`, prediksi sentimen,
+  dan lembar tinjau topik tidak di-commit karena memuat teks atau ID komentar.
+  Yang masuk repo hanya tabel dan gambar agregat di `outputs/`.
 - Data mentah tidak pernah masuk ke repositori publik. Cuplikan di
   `data/sample/` disamarkan lebih jauh (mention diganti, teks dipotong, tautan
   dikosongkan).
@@ -347,82 +483,5 @@ Penilaian ketentuan layanan dan robots.txt per platform ada di
 2. Clara Aurelia Setiady (2306217304)
 3. Kania Almyra Bilqist (2306216996)
 4. Nafia Levana Aulia (2306224556)
-CSIE604284 Analitika Media Sosial.
 
-## Analisis TK-3 (bagian sentimen)
-
-Bagian ini menjelaskan cara menjalankan ulang analisis TK-3 (studi kasus Teddy Indra Wijaya, dataset TikTok `dataset_v05`).
-
-### Letak data
-
-Data **tidak** ada di repo ini (`data/processed/` di-ignore git). Unduh dari folder Google Drive privat tim ke `data/processed/`:
-
-| File | Letak lokal | Dipakai oleh |
-|---|---|---|
-| `dataset_v05.parquet` (+ `.metadata.json`) | `data/processed/` | semua notebook |
-| `label_emas.csv` | `data/processed/anotasi_tk3_v2/` | 04 (evaluasi) |
-| `prediksi_sentimen.csv` | `data/processed/` (dibuat oleh 04) | 03 (silang topik × sentimen) |
-
-Repo hanya memuat kode, figur, dan tabel agregat. Tidak ada teks komentar atau username di folder `outputs/`.
-
-### Struktur
-
-```
-notebooks/
-  01_validasi_data.ipynb       validasi data (Nafia)
-  02_deskriptif.ipynb          descriptive analytics (Nafia)
-  03_topik.ipynb               topic modeling (Nafia)
-  04_sentimen_evaluasi.ipynb   sentimen & evaluasi model (Kania)
-outputs/
-  figures/                     figur agregat (PNG)
-  tables/                      tabel agregat (CSV) + sent_ringkasan.json
-requirements-analysis.txt      dependensi analisis
-```
-
-### Urutan menjalankan
-
-Dari akar repo, dengan venv aktif:
-
-```bash
-pip install -r requirements-analysis.txt
-```
-
-1. `01_validasi_data` → 2. `02_deskriptif` → 3. `04_sentimen_evaluasi` (butuh `label_emas.csv` dan tabel bulanan dari 02; menghasilkan `prediksi_sentimen.csv`) → 4. `03_topik` (memakai `prediksi_sentimen.csv` untuk silang topik × sentimen).
-
-Setiap notebook dijalankan dengan *Kernel → Restart & Run All*. Dataset versi lain dipilih lewat variabel lingkungan `DATASET_PATH`. Notebook 04 juga bisa dijalankan di Google Colab: isi `DATA_DIR` di sel CONFIG, lalu salin isi `repo_outputs/` ke `outputs/`.
-
-### Parameter penting (notebook 04)
-
-| Parameter | Nilai | Arti |
-|---|---|---|
-| Unit analisis | `item_type == comment`, `eligible == True` | Balasan dipakai untuk RQ3, bukan sentimen |
-| `MODELS` | `w11wo/indonesian-roberta-base-sentiment-classifier`, `Aardiiiiy/indobertweet-base-Indonesian-sentiment-analysis` | Dua kandidat pretrained, tanpa fine-tuning |
-| Baseline | Leksikon InSet (Koto & Rahmaningtyas, 2017) | Jumlah bobot kata; >0 positif, <0 negatif |
-| Kriteria pemilihan | macro-F1 terhadap label emas | CI 95% dari `N_BOOTSTRAP = 1000` |
-| `MAX_LEN` | 128 | Panjang token maksimum per komentar |
-| `SHORT_MAX_TOKENS` | 5 | Batas "komentar pendek" di analisis kesalahan |
-| Bulan berdata sedikit | kolom `n_kecil` di `outputs/tables/desk_02a_bulanan.csv` (notebook 02) | Definisi sama dengan Bagian 4.1; cadangan `MIN_N_PER_MONTH = 30` komentar bila tabel itu belum ada |
-| `PERIODS` | Okt 2024–Sep 2025, Okt 2025–Apr 2026, Mei–Sep 2026 | Periode ringkasan tren, tanpa bulan berdata sedikit |
-| `SEED` | 42 | Seed acak (bootstrap) |
-| `FORCE_RERUN` | `False` | `False` memakai prediksi tersimpan, sehingga Run All cepat dan hasilnya sama |
-
-Revisi model (commit Hugging Face) dan versi library yang dipakai tercatat otomatis di `outputs/tables/sent_ringkasan.json`.
-
-### Keluaran notebook 04
-
-| File | Isi |
-|---|---|
-| `tables/sent_01_evaluasi_ringkas.csv` | macro-F1 (+CI 95%) dan akurasi per kandidat |
-| `tables/sent_02_evaluasi_per_kelas.csv` | precision, recall, F1 per kelas |
-| `tables/sent_03_analisis_kesalahan.csv` | kinerja model terpilih per subkelompok (ironi, komentar pendek, campur kode, sikap) |
-| `tables/sent_04_pasangan_kesalahan.csv` | pasangan label emas → prediksi yang paling sering salah |
-| `tables/sent_05_distribusi_keseluruhan.csv` | distribusi sentimen seluruh komentar eligible |
-| `tables/sent_06_per_bulan.csv` | distribusi per bulan + jumlah komentar |
-| `tables/sent_07_pembanding_label_emas.csv` | distribusi label emas berbobot vs prediksi model |
-| `tables/sent_08_per_sikap.csv` | sentimen menurut sikap (label emas berbobot) |
-| `tables/sent_09_per_periode.csv` | proporsi sentimen per periode (angka tren di Hasil 4.3) |
-| `figures/sent_gambar1_confusion_matrix.png` | confusion matrix ketiga kandidat |
-| `figures/sent_gambar2_per_bulan.png` | proporsi sentimen per bulan |
-| `figures/sent_gambar3_per_sikap.png` | sentimen menurut sikap |
-
-Model Hugging Face diunduh pada 2 Desember 2026.
+CSIE604284 Analitika Media Sosial, Semester Gasal 2026/2027.
