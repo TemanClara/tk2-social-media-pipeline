@@ -42,9 +42,20 @@
     "topik_dominasi_satu_video": 0,
     "topik_tidak_stabil": 4,
     "topik_banyak_teks_identik": 0,
-    "topik_berlabel_manual": 0,
-    "jumlah_label_akhir": 32,
-    "kelompok_terisi": false
+    "topik_berlabel_manual": 32,
+    "jumlah_label_akhir": 25,
+    "kelompok_terisi": true
+  },
+  "kelompok": {
+    "Tidak tergolong (outlier)": 0.3702,
+    "Sapaan, salam & doa": 0.1575,
+    "Kekaguman & afeksi": 0.1367,
+    "Politik, pemerintahan & ekonomi": 0.102,
+    "Campuran": 0.0843,
+    "Peran publik & militer": 0.0477,
+    "Candaan & julukan": 0.0434,
+    "Romantisasi & relasi personal": 0.0421,
+    "Konten & identitas": 0.0161
   },
   "bulan_ditampilkan": [
     "2025-11",
@@ -59,6 +70,27 @@
     "2026-08",
     "2026-09"
   ],
+  "sentimen": {
+    "file": "prediksi_sentimen.csv",
+    "cakupan_join": 1.0,
+    "distribusi_korpus": {
+      "negatif": 0.4229,
+      "netral": 0.2978,
+      "positif": 0.2793
+    }
+  },
+  "model_negatif": {
+    "label_negatif": "negatif",
+    "n": 3155,
+    "min_cluster_size": 30,
+    "metode": "leaf",
+    "alasan": "aturan otomatis (peringkat NPMI + diversity)",
+    "k_topik": 24,
+    "porsi_outlier": 0.4894,
+    "topik_dominasi_satu_video": 0,
+    "topik_tidak_stabil": 4,
+    "topik_berlabel_manual": 24
+  },
   "lingkungan": {
     "model_embedding": "paraphrase-multilingual-MiniLM-L12-v2",
     "bertopic": "0.17.4",

@@ -1,0 +1,20 @@
+label,n,porsi,n_video,porsi_video_teratas,stabilitas,topik,kelompok
+Tidak tergolong (outlier),1544,0.4894,140,0.0233,,-1,Tidak tergolong (outlier)
+Campuran,230,0.0729,95,0.0261,0.728,"5, 6, 10",Campuran
+Figur dan presiden,140,0.0444,50,0.0857,0.972,0,Kritik terhadap figur dan jabatannya
+Candaan 'cabut dulu',128,0.0406,76,0.0469,0.534,1,"Candaan, romantisasi & fandom"
+Jabatan dan militer,125,0.0396,53,0.096,0.788,2,Kritik terhadap figur dan jabatannya
+Ekspresi afektif ber-emoji,119,0.0377,67,0.0588,0.405,"12, 20, 21",Ekspresi afektif & slang (bukan kritik)
+Sebutan nama dan candaan,117,0.0371,67,0.0427,0.648,"9, 15","Candaan, romantisasi & fandom"
+Tawa dan candaan,114,0.0361,70,0.0526,0.936,3,"Candaan, romantisasi & fandom"
+Harga dan ekonomi,106,0.0336,43,0.1604,0.903,4,"Kritik pemerintahan, ekonomi & politik"
+Romantisasi dan cemburu,104,0.033,47,0.0962,0.888,"11, 16","Candaan, romantisasi & fandom"
+Perilaku dan kinerja figur,80,0.0254,48,0.0625,0.652,7,Kritik terhadap figur dan jabatannya
+Kondisi negara dan 'ibu negara',71,0.0225,39,0.1831,0.945,8,"Kritik pemerintahan, ekonomi & politik"
+Sikap figur,50,0.0158,32,0.08,0.798,13,Kritik terhadap figur dan jabatannya
+Penyesalan pilihan pemilu,48,0.0152,27,0.2292,0.95,14,"Kritik pemerintahan, ekonomi & politik"
+"Video, foto, dan rekaman",40,0.0127,21,0.125,0.839,17,Konten & media
+Perbandingan presiden dan era Jokowi,39,0.0124,24,0.1282,0.915,18,"Kritik pemerintahan, ekonomi & politik"
+Keluarga dan emak-emak,38,0.012,22,0.3421,0.818,19,"Candaan, romantisasi & fandom"
+Seruan slang,32,0.0101,26,0.0625,0.423,22,Ekspresi afektif & slang (bukan kritik)
+Fitnah dan pembelaan figur,30,0.0095,17,0.1667,0.438,23,Pembelaan figur
