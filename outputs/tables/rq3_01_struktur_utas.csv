@@ -1,0 +1,14 @@
+ukuran,nilai
+komentar_eligible,9350
+komentar_berbalasan_eligible,1259
+persen_berbalasan,13.5
+median_balasan_per_komentar,4
+maks_balasan_per_komentar,39
+komentar_dengan_1_balasan,279
+komentar_dengan_2-5_balasan,457
+komentar_dengan_6-10_balasan,175
+komentar_dengan_>10_balasan,348
+induk_kritik_substantif,25
+induk_kritik_substantif_tanpa_balasan,7
+induk_kritik_nonsubstantif,40
+induk_kritik_nonsubstantif_tanpa_balasan,20

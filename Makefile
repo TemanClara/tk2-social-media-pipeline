@@ -51,9 +51,12 @@ anotasi-reliabilitas:  ## Anotasi TK-3: tabel reliabilitas agregat ke outputs/ta
 anotasi-gabung:  ## Anotasi TK-3: label_emas.csv dari batch utama + adjudikasi
 	$(BIN)/python -m src.anotasi_tk3 gabung
 
+rq3:  ## Analisis respons RQ3 (butuh data privat di data/processed/)
+	$(BIN)/python -m src.analisis_rq3
+
 clean:  ## Hapus cache Python dan log
 	find . -name "__pycache__" -type d -exec rm -rf {} + 2>/dev/null || true
 	rm -rf logs/*.log
 
 .PHONY: help setup lock smoke test scrape-x scrape-tiktok scrape-instagram stats process \
-	anotasi-kesepakatan anotasi-reliabilitas anotasi-gabung clean
+	anotasi-kesepakatan anotasi-reliabilitas anotasi-gabung rq3 clean

@@ -1,0 +1,17 @@
+{
+  "dataset": "dataset_v06.csv",
+  "balasan_analisis": 91,
+  "utas_analisis": 32,
+  "balasan_pendukung": 56,
+  "utas_dengan_balasan_pendukung": 20,
+  "utas_dengan_minimal_dua_balasan_pendukung": 9,
+  "overlap_kappa_n": 40,
+  "kappa_kategori": 0.652,
+  "persen_sepakat_kategori": 75.0,
+  "ik95_kappa": [
+    0.46,
+    0.82
+  ],
+  "seed": 2026,
+  "n_bootstrap": 2000
+}

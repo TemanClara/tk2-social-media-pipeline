@@ -42,6 +42,8 @@ src/summarize_runs.py    rekap jumlah data seluruh run
 src/make_sample.py       cuplikan teranonimisasi untuk data/sample/ dan docs/evidence/
 src/process.py           gabung run penuh jadi dataset analisis + laporan
 src/scrape_balasan_target.py  ambil ulang balasan untuk komentar tertentu (RQ3)
+src/relasi_balasan.py    tandai balasan langsung ke komentar induk atau balasan ke balasan lain (RQ3)
+src/analisis_rq3.py      analisis RQ3: respons pendukung, jenis kritik, reliabilitas kategori respons
 src/anotasi_tk3.py       anotasi TK-3: workbook, kappa, lembar adjudikasi, label emas
 src/anotasi_reliabilitas.py  tabel reliabilitas anotasi (IK 95%, AC1, matriks silang)
 tests/                   tes unit, tanpa jaringan dan tanpa biaya
@@ -54,7 +56,7 @@ docs/scrapers.md         cara kerja tiap scraper, semua opsi, hasil uji coba
 docs/decisions.md        keputusan API vs scraping, ketentuan layanan, fokus TikTok
 docs/evidence/           tangkapan layar dan cuplikan bukti scraping
 docs/anotasi/            codebook anotasi dan log adjudikasi
-notebooks/               notebook analisis TK-3 (01–04)
+notebooks/               notebook analisis TK-3 (01–04); RQ3 lewat src/analisis_rq3.py
 outputs/                 tabel dan gambar agregat hasil analisis
 logs/                    log tiap run (tidak di-commit)
 ```
@@ -327,6 +329,9 @@ Drive privat kelompok ke lokasi berikut:
 | `anotasi_<Nama>.xlsx`, `penugasan.csv`, `adjudikasi_utama.xlsx` | `data/processed/anotasi_tk3_v2/` | `src/anotasi_tk3.py` |
 | `label_emas.csv` | `data/processed/anotasi_tk3_v2/` | 04, `scrape_balasan_target` |
 | `prediksi_sentimen.csv` | `data/processed/` (dibuat oleh 04) | 03 |
+| `dataset_v06.csv` (+ `.metadata.json`) | `data/processed/` | `src/analisis_rq3.py` |
+| `relasi_balasan.csv` | `data/processed/` (dibuat oleh `python -m src.relasi_balasan`) | `src/analisis_rq3.py` |
+| `label_rq3_clara.csv`, `label_rq3_azzahra.csv` | `data/processed/anotasi_rq3/` | `src/analisis_rq3.py` |
 
 Dataset lain bisa dipilih lewat variabel lingkungan `DATASET_PATH`.
 
@@ -339,10 +344,15 @@ Dataset lain bisa dipilih lewat variabel lingkungan `DATASET_PATH`.
 | 3 | `make anotasi-kesepakatan`, `make anotasi-reliabilitas`, `make anotasi-gabung` | Kappa per pasangan, tabel reliabilitas, label emas | `outputs/tables/anot_*`, `label_emas.csv` (privat) |
 | 4 | `notebooks/04_sentimen_evaluasi.ipynb` | Tiga kandidat model, evaluasi terhadap label emas, distribusi sentimen | `outputs/tables/sent_*`, `outputs/figures/sent_gambar1–3`, `prediksi_sentimen.csv` (privat) |
 | 5 | `notebooks/03_topik.ipynb` | BERTopic model umum dan model komentar negatif, silang topik × sentimen | `outputs/tables/topik_*`, `outputs/figures/topik_gambar1–4` |
+| 6 | `python -m src.analisis_rq3` (atau `make rq3`) | Respons pendukung pada utas balasan komentar kritis (RQ3): struktur utas, kategori respons, jenis kritik, penanda parasosial, reliabilitas | `outputs/tables/rq3_*` |
 
 Notebook 03 dijalankan setelah 04 karena memakai `prediksi_sentimen.csv`.
 Kalau file itu belum ada, bagian silang sentimen dan model komentar negatif
 dilewati. Setiap notebook dijalankan dengan *Kernel → Restart & Run All*.
+
+RQ3 (urutan 6) memakai `dataset_v06` dan `label_emas.csv`, jadi dijalankan setelah
+`make anotasi-gabung`. Hubungan balasan langsung dibuat dulu dengan
+`python -m src.relasi_balasan`.
 
 ### Anotasi manual
 
@@ -389,6 +399,47 @@ Bootstrap memakai 2.000 sampel ulang dengan seed 2026.
 
 Adjudikasi dibantu Claude (Anthropic). Prosedur dan alasannya ada di
 [`docs/anotasi/log_adjudikasi.md`](docs/anotasi/log_adjudikasi.md).
+
+### Analisis respons RQ-3
+
+Komentar induk kritis dipilih dari `label_emas.csv` (relevansi `relevan`, sikap
+`kritik_substantif` atau `kritik_nonsubstantif`: 65 komentar). Balasan yang
+dianalisis adalah balasan **langsung** ke induk (`langsung_ke_induk = ya` di
+`relasi_balasan.csv`), `eligible`, dan **bukan** ditulis penulis induk
+(`author_hash` berbeda), dengan batas 10 balasan per utas saat pelabelan. Satu
+pelabel melabeli semua balasan dengan codebook respons
+([`docs/anotasi/codebook_rq3_v1.2.pdf`](docs/anotasi/codebook_rq3_v1.2.pdf)); pelabel kedua melabeli 40 balasan secara
+buta. Label disimpan sebagai `label_rq3_clara.csv` (kolom `*_pra` sebelum
+adjudikasi, `*_final` sesudahnya) dan `label_rq3_azzahra.csv`. Keduanya memuat ID
+balasan sehingga **tidak di-commit**.
+
+```bash
+python -m src.analisis_rq3     # bawaan: path di data/processed/ seperti tabel "Letak data"
+make rq3                       # sama
+```
+
+| Parameter | Nilai | Arti |
+|---|---|---|
+| `SEED` | 2026 | Seed bootstrap |
+| `N_BOOTSTRAP` | 2000 | Jumlah sampel ulang untuk IK 95% kappa |
+| `PENDUKUNG` | serangan_balik, pembelaan, pengalihan_topik, lainnya | Penyebut proporsi "balasan pendukung" |
+| `menguatkan_kritik` | dihitung terpisah | Penulisnya bukan pendukung, jadi tidak masuk penyebut pendukung |
+
+Kappa dihitung dari label **sebelum** adjudikasi. Proporsi dilaporkan per balasan
+dan sebagai rata-rata per utas (hanya utas dengan minimal satu balasan pendukung).
+
+| Keluaran | Isi | Di laporan |
+|---|---|---|
+| `tables/rq3_01_struktur_utas.csv` | Komentar berbalasan, median dan sebaran balasan, induk kritis tanpa balasan per jenis | Awal Bagian 4.5 |
+| `tables/rq3_02_kategori.csv` | Kategori respons: jumlah, persen dari pendukung, persen dari seluruh, rata-rata per utas | Tabel 4.7 |
+| `tables/rq3_03_jenis_kritik.csv` | Respons menurut jenis kritik induk dan induk tanpa balasan | Tabel 4.8 |
+| `tables/rq3_04_parasosial.csv` | Penanda parasosial pada balasan pendukung | Bagian 4.5 |
+| `tables/rq3_05_reliabilitas.csv` | Kappa Cohen (+IK 95% bootstrap) dan AC1: 6 kategori, pendukung vs menguatkan kritik, parasosial | Bagian 4.5 |
+| `tables/rq3_06_matriks_kategori.csv` | Matriks silang pelabel utama lawan pelabel kedua (jumlah) | Lampiran |
+| `tables/rq3_ringkasan.json` | Angka kunci dan parameter run | Bagian 4.5 |
+
+Semua keluaran berupa agregat: tidak memuat teks, ID, atau hash. Keluaran ada
+di `outputs/tables/`.
 
 ### Parameter penting: sentimen (notebook 04)
 
