@@ -2,26 +2,25 @@
 
 Tanggal: 30 November 2026 · Codebook: v2.1 (dikunci 29 November 2026)
 
-Dokumen ini mencatat cara ketidaksepakatan putaran utama diputuskan dan
-klarifikasi aturan yang muncul selama adjudikasi. Tidak memuat teks komentar.
-Contoh di bawah bersifat ilustratif, bukan kutipan komentar asli.
+Catatan cara ketidaksepakatan putaran utama diputuskan, beserta klarifikasi
+aturan yang muncul selama adjudikasi. Tidak ada teks komentar asli di sini;
+contoh di bawah hanya ilustrasi.
 
 ## Siapa yang memutuskan
 
-Codebook menetapkan adjudikasi oleh pasangan annotator, dan anggota pasangan
-lain memutuskan bila tetap berbeda. Karena keterbatasan waktu, koordinator
-(Nafia) meminta **Claude (asisten AI) mengisi `label_final`** untuk seluruh
-baris, mengikuti codebook v2.1. Konsekuensinya:
+Menurut codebook, adjudikasi dilakukan oleh pasangan anotator, dan anggota
+pasangan lain memutuskan bila tetap berbeda. Karena waktunya tidak cukup,
+`label_final` untuk seluruh baris diisi dengan bantuan Claude (Anthropic)
+mengikuti codebook v2.1, atas permintaan koordinator anotasi (Nafia).
+Akibatnya:
 
 - Angka kappa di `outputs/tables/anot_01_reliabilitas_utama.csv` tetap murni
   kesepakatan antarmanusia, karena dihitung sebelum adjudikasi.
 - Label emas pada komentar yang diperdebatkan diputuskan dengan bantuan AI.
-  Hal ini wajib dinyatakan di bagian Metode dan pernyataan penggunaan AI pada
-  laporan, serta dicatat sebagai keterbatasan.
+  Ini disebut di bagian Metode, pernyataan penggunaan AI, dan keterbatasan
+  laporan.
 - Setiap baris di `adjudikasi_utama.xlsx` memuat `dasar_keputusan` (berawalan
-  `[Claude]`) dan `keyakinan` (tinggi/sedang/rendah). Baris berkeyakinan rendah
-  sebaiknya ditinjau annotator, dimulai dari kolom sentimen yang dipakai untuk
-  evaluasi model.
+  `[Claude]`) dan `keyakinan` (tinggi/sedang/rendah).
 
 ## Ringkasan
 
@@ -29,9 +28,9 @@ baris, mengikuti codebook v2.1. Konsekuensinya:
 |---|---|---|---|
 | Komentar di lembar adjudikasi | 92 | 107 | 199 |
 | Baris "beda" | 256 | 237 | 493 |
-| · mengikuti annotator pertama (Azzahra / Clara) | 134 | 131 | 265 |
-| · mengikuti annotator kedua (Kania / Nafia) | 106 | 99 | 205 |
-| · label di luar pilihan kedua annotator | 16 | 7 | 23 |
+| · mengikuti anotator pertama (Azzahra / Clara) | 134 | 131 | 265 |
+| · mengikuti anotator kedua (Kania / Nafia) | 106 | 99 | 205 |
+| · label di luar pilihan kedua anotator | 16 | 7 | 23 |
 | Baris "ragu" yang labelnya diubah | | | 17 dari 374 |
 | Baris "turunan" (kolom sepakat yang berubah karena kolom lain) | | | 3 |
 
@@ -43,9 +42,9 @@ kritik_substantif 25; sentimen positif 109, negatif 84, netral 47.
 
 ## Klarifikasi aturan
 
-Aturan berikut tidak mengubah definisi codebook. Aturan ini memperjelas batas
-yang paling sering diperdebatkan dan diterapkan seragam pada semua baris yang
-diadjudikasi. Label yang sudah disepakati kedua annotator tidak diubah, kecuali
+Aturan berikut tidak mengubah definisi di codebook, hanya memperjelas batas
+yang paling sering diperdebatkan. Semua baris yang diadjudikasi memakai aturan
+yang sama. Label yang sudah disepakati kedua anotator tidak diubah, kecuali
 baris yang ditandai ragu.
 
 1. **el_afeksi.** Ya hanya bila ada kata atau ungkapan emosi eksplisit (kangen,
@@ -67,8 +66,8 @@ baris yang ditandai ragu.
 5. **Julukan feminin untuk figur** (bunda, buna, ibu negara, srikandi, dan
    sejenisnya) = plesetan nama = kritik_nonsubstantif, sentimen negatif. Bila
    julukan disertai pujian dan tawa atau emoji datar, dibaca pujian palsu:
-   ironi = ya. **Keputusan ini paling berpengaruh pada proporsi fan_culture vs
-   kritik dan perlu dikonfirmasi kelompok.**
+   ironi = ya. Aturan ini paling berpengaruh pada proporsi fan_culture dan
+   kritik, dan sudah disetujui kelompok pada 1 Desember 2026.
 6. **Komentar emoji saja.** Sentimen dibaca harfiah (tawa senang = positif).
    Sikap = lainnya, karena arah terhadap figur tidak bisa dipastikan dari emoji
    saja.
@@ -81,7 +80,7 @@ baris yang ditandai ragu.
    - Tidak relevan: komentar tentang tokoh lain tanpa perbandingan eksplisit
      dengan figur, dan ucapan hari raya umum.
 8. **Ironi.** Pertanyaan retoris, ejekan langsung, dan candaan bukan ironi.
-   Bila kedua annotator sepakat sebuah komentar sarkastis, sentimen dan sikap
+   Bila kedua anotator sepakat sebuah komentar sarkastis, sentimen dan sikap
    mengikuti maksud yang mengejek (aturan codebook).
 9. **klaim_kedekatan.** Relasi romantis yang dibayangkan dalam orang pertama
    ("kalau aku jadi istrinya") dan sebutan relasi dengan kata milik ("-ku",
@@ -93,11 +92,7 @@ baris yang ditandai ragu.
     pihak lain = sentimen negatif (codebook: negatif termasuk terhadap
     pengkritik figur).
 
-## Yang perlu dilakukan kelompok
+## Status
 
-- Tinjau komentar berkeyakinan rendah (filter kolom `keyakinan`), terutama
-  baris sentimen.
-- Putuskan apakah aturan 5 (julukan feminin) diterima. Bila ditolak, ubah
-  `label_final` pada baris terkait lalu jalankan ulang `gabung`.
-- Cantumkan adjudikasi berbantuan AI di Metode, pernyataan penggunaan AI, dan
-  Keterbatasan laporan.
+- Aturan 5 disetujui kelompok pada 1 Desember 2026, jadi `label_final` tidak
+  berubah dan `label_emas.csv` sudah final.
